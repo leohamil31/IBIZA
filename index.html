@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ibiza Beauty Cosméticos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante, feminina, silenciosa como uma vitrine de perfumaria.
+   IDEA: a página se comporta como a vitrine prateada dos posts da Ibiza: produtos em pedestais de luz, vidro e rosa.
+   PICTURE: pilha de produtos reais que se revela em pixels e inclina com o mouse.
+   COLOUR and TYPE: branco perolado, grafite, rosa-pink como acento; Poppins em tudo.
+   LAYOUT: nav de vidro flutuante, hero em duas massas, categorias em círculos, vitrine com abas, sorteio, canais, rodapé. */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#faf7f4;--bg2:#ffffff;--ink:#2a2427;--mute:#6e6468;--pink:#b5577a;--rose:#f5e6ea;--gold:#c6a77b;--line:#ebe3df;--glass:rgba(255,255,255,.62)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.03em}
+.script{font-weight:600;color:var(--pink)}
+a{color:inherit}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px Poppins,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink)}.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.note{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- 1. LOADER: texto preenchido como líquido -->
+<style>
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:clip-path .9s cubic-bezier(.77,0,.18,1)}
+#loader.out{clip-path:inset(0 0 100% 0)}
+.lq{position:relative;font:600 clamp(56px,12vw,130px)/1 Poppins,system-ui,sans-serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px var(--line)}
+.lq::after{content:"IBIZA";position:absolute;inset:0;color:var(--ink);-webkit-text-stroke:0;clip-path:inset(var(--f,100%) 0 0 0);transition:clip-path .15s linear}
+.lq small{position:absolute;left:0;right:0;top:100%;margin-top:10px;text-align:center;font:500 12px Poppins,system-ui,sans-serif;letter-spacing:.5em;color:var(--mute);-webkit-text-stroke:0}
+</style>
+<div id="loader" aria-hidden="true"><div class="lq">IBIZA<small>BEAUTY · <span id="pct">0</span>%</small></div></div>
+
+<!-- 2. NAV DE VIDRO LÍQUIDO + MEGA MENU -->
+<style>
+.nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1180px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 14px;border-radius:999px;background:var(--glass);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff,0 10px 30px -12px rgba(30,10,20,.25)}
+.nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 17px Poppins,system-ui,sans-serif;letter-spacing:.12em}
+.nav .logo img{width:38px;height:38px;border-radius:50%}
+.tabs{position:relative;display:flex;gap:4px;margin:0 auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.5)}
+.tabs a{position:relative;display:flex;align-items:center;height:44px;padding:0 12px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;transition:background .4s,color .4s,padding .4s}
+.tabs a svg{width:21px;height:21px;flex:none}
+.tabs a .lb{display:inline-block;max-width:0;opacity:0;overflow:hidden;transition:max-width .45s cubic-bezier(.3,1.2,.5,1),opacity .3s,margin .45s}
+.tabs a.on{background:var(--ink);color:#fff;padding:0 18px 0 14px}
+.tabs a.on .lb{max-width:140px;opacity:1;margin-left:8px}
+.tabs a:not(.on):hover{background:rgba(35,31,34,.07)}
+.tabs a:not(.on)::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);padding:5px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:12.5px;opacity:0;pointer-events:none;transition:.2s}
+.tabs a:not(.on):hover::after{opacity:1;transform:translate(-50%,0)}
+.mega{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);width:min(640px,94vw);display:grid;grid-template-columns:200px 1fr;gap:6px;padding:10px;border-radius:24px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 60px -20px rgba(30,10,20,.35);opacity:0;visibility:hidden;transition:.3s}
+.mega.open{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.mega ul{list-style:none;margin:0;padding:0}
+.mega li button{width:100%;text-align:left;border:0;background:none;color:inherit;font:400 15px Poppins,system-ui,sans-serif;padding:11px 14px;border-radius:14px;cursor:pointer}
+.mega li button.on{background:var(--bg2)}
+.mpanel{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;padding:14px;border-radius:18px;background:var(--bg2)}
+.mpanel img{width:110px;height:110px;border-radius:50%;object-fit:cover}
+.mpanel h3{font-size:20px;margin-bottom:4px}.mpanel p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.mpanel a{font-size:14px;font-weight:500;color:var(--pink)}
+.bagbtn{flex:none;padding:0 10px 0 20px}
+.cnt{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:#fff;color:var(--pink);font-size:13px;font-weight:600}
+.bagbtn.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{transform:scale(1.12)}}
+.lg{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;color:#fff;font-weight:600;flex:none}.lg svg{width:22px;height:22px}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);cursor:pointer;flex:none}
+@media(max-width:860px){.tabs,.mega{display:none}.bagbtn{margin-left:auto}}
+</style>
+<nav class="nav" aria-label="Principal">
+  <a class="logo" href="#topo"><img src="img/logo.png" alt="">IBIZA</a>
+  <div class="tabs" id="tabs">
+    <a href="#topo" data-tip="Início" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span class="lb">Início</span></a>
+    <a href="#categorias" data-tip="Categorias" id="megaTrigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span class="lb">Categorias</span></a>
+    <a href="#vitrine" data-tip="Vitrine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5Z"/><path d="M18.5 16v4M16.5 18h4"/></svg><span class="lb">Vitrine</span></a>
+    <a href="#sorteio" data-tip="Sorteio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3.5 9h17M12 9v11M12 9c-1-3-4.5-4.5-5.5-2.5S9 9 12 9Zm0 0c1-3 4.5-4.5 5.5-2.5S15 9 12 9Z"/></svg><span class="lb">Sorteio</span></a>
+    <a href="#comprar" data-tip="Onde comprar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="lb">Onde comprar</span></a>
+    <div class="mega" id="mega" role="menu">
+      <ul id="megaList"></ul>
+      <div class="mpanel" id="megaPanel"></div>
+    </div>
+  </div>
+  <button class="btn pink bagbtn" id="bagBtn" aria-label="Abrir sacola"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Sacola<span class="cnt" id="cnt">0</span></button>
+</nav>
+
+<!-- BARRA INFERIOR (mobile) com bolha rosa -->
+<style>
+.bb{display:none}
+@media(max-width:860px){
+.bb{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:repeat(5,1fr);height:66px;padding:0 6px;border-radius:24px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);border:1px solid #fff;box-shadow:0 14px 36px -14px rgba(60,20,40,.35)}
+.bb a{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:2px;text-decoration:none;color:var(--mute);font-size:11px;font-weight:500}
+.bb a svg{width:23px;height:23px;transition:transform .5s cubic-bezier(.3,1.5,.5,1),color .3s}
+.bb a span{transition:opacity .3s,transform .4s}
+.bb a.on{color:var(--ink)}
+.bb a.on svg{transform:translateY(-27px);color:#fff}
+.bb a.on span{transform:translateY(-8px)}
+.bub{position:absolute;top:-22px;left:0;width:50px;height:50px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 6px var(--bg),0 10px 20px -6px rgba(181,87,122,.45);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+body{padding-bottom:96px}.wa{bottom:96px!important}}
+</style>
+<nav class="bb" id="bb" aria-label="Navegação inferior"><span class="bub" id="bub"></span>
+  <a href="#topo" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a>
+  <a href="#categorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span>Categorias</span></a>
+  <a href="#vitrine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5Z"/><path d="M18.5 16v4M16.5 18h4"/></svg><span>Vitrine</span></a>
+  <a href="#sorteio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3.5 9h17M12 9v11M12 9c-1-3-4.5-4.5-5.5-2.5S9 9 12 9Zm0 0c1-3 4.5-4.5 5.5-2.5S15 9 12 9Z"/></svg><span>Sorteio</span></a>
+  <a href="#comprar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Lojas</span></a>
+</nav>
+
+<!-- SACOLA + CHECKOUT (painel lateral) -->
+<style>
+.scrim{position:fixed;inset:0;z-index:70;background:rgba(35,20,28,.35);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.35s}
+.cart{position:fixed;top:10px;right:10px;bottom:10px;z-index:71;width:min(440px,calc(100% - 20px));display:flex;flex-direction:column;border-radius:28px;background:#fff;box-shadow:0 40px 80px -30px rgba(40,10,25,.5);transform:translateX(calc(100% + 20px));visibility:hidden;transition:transform .55s cubic-bezier(.2,.9,.2,1),visibility .55s}
+body.copen .scrim{opacity:1;visibility:visible}body.copen .cart{transform:none;visibility:visible}
+.chd{display:flex;align-items:center;gap:12px;padding:18px 18px 12px}
+.chd h3{font-size:22px;margin-right:auto}
+.chd .iconbtn{background:var(--bg);color:var(--ink)}
+.steps{display:flex;gap:6px;padding:0 18px 14px}
+.steps span{flex:1;height:4px;border-radius:4px;background:var(--line);transition:background .4s}.steps span.on{background:var(--pink)}
+.cbody{flex:1;overflow-y:auto;padding:4px 18px 18px}
+.view{display:none;animation:vin .45s cubic-bezier(.2,.9,.2,1)}.view.on{display:block}.fl.view.on{display:grid}@keyframes vin{from{opacity:0;transform:translateX(24px)}}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:72px;height:84px;object-fit:cover;object-position:top;border-radius:14px}
+.it b{display:block;font-weight:500;font-size:14.5px;line-height:1.3}.it small{color:var(--mute);font-size:12.5px}
+.qty{display:inline-flex;align-items:center;margin-top:6px;border:1px solid var(--line);border-radius:999px}
+.qty button{width:36px;height:36px;border:0;background:none;color:inherit;font-size:17px;cursor:pointer;border-radius:50%}
+.qty span{min-width:20px;text-align:center;font-size:14px}
+.it .pr{font-weight:600;white-space:nowrap;font-size:14.5px}
+.empty{display:grid;place-items:center;gap:12px;text-align:center;padding:60px 10px;color:var(--mute)}
+.fl{gap:12px}.fl .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fl label{display:grid;gap:5px;font-size:13px;font-weight:500}
+.fl input{height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);font:400 16px Poppins,sans-serif;color:var(--ink)}
+.fl input:focus{outline:2px solid var(--pink);outline-offset:0;border-color:transparent}
+.fl input.bad{border-color:#d33;background:#fff5f5}
+.pays{display:grid;gap:10px}
+.pay{display:flex;gap:14px;align-items:center;padding:14px;border:1.5px solid var(--line);border-radius:18px;cursor:pointer;transition:border-color .25s,background .25s}
+.pay:has(input:checked){border-color:var(--pink);background:var(--rose)}
+.pay input{accent-color:var(--pink);width:20px;height:20px;flex:none}
+.pay b{display:block;font-weight:500}.pay small{color:var(--mute);font-size:12.5px}
+.pay .pi{margin-left:auto;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;border:1px solid var(--line);flex:none}
+.pay .pi svg{width:22px;height:22px}
+.cft{padding:14px 18px 18px;border-top:1px solid var(--line)}
+.sum{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-bottom:4px}
+.sum.t{color:var(--ink);font-size:18px;font-weight:600;margin:6px 0 12px}
+.cft .btn{width:100%;justify-content:center}.cft .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.cft .back{margin-top:8px;border:0;background:none;color:var(--mute);font:400 14px Poppins,sans-serif;width:100%;min-height:40px;cursor:pointer}
+.ok{text-align:center;padding:30px 6px}
+.ok .ck{width:84px;height:84px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:var(--pink)}
+.ok .ck svg{width:42px;height:42px;stroke-dasharray:40;stroke-dashoffset:40;animation:dr .7s .2s forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.toast{position:fixed;left:50%;top:86px;z-index:80;white-space:nowrap;transform:translate(-50%,-20px);padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;opacity:0;pointer-events:none;transition:.35s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-label="Sacola de compras">
+  <div class="chd"><h3 id="ctitle">Sua sacola</h3><button class="iconbtn" id="cclose" aria-label="Fechar sacola">✕</button></div>
+  <div class="steps" id="steps"><span class="on"></span><span></span><span></span></div>
+  <div class="cbody">
+    <div class="view on" data-v="0" id="vItems"></div>
+    <form class="view fl" data-v="1" id="vShip" novalidate>
+      <label>Nome completo<input name="nome" autocomplete="name" required></label>
+      <div class="two"><label>WhatsApp<input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label><label>E-mail<input name="email" type="email" autocomplete="email" required></label></div>
+      <div class="two"><label>CEP<input name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required></label><label>Número<input name="num" required></label></div>
+      <label>Endereço<input name="rua" autocomplete="address-line1" required></label>
+      <div class="two"><label>Bairro<input name="bairro" required></label><label>Complemento<input name="comp" autocomplete="address-line2"></label></div>
+      <div class="two"><label>Cidade<input name="cidade" autocomplete="address-level2" required></label><label>UF<input name="uf" maxlength="2" autocomplete="address-level1" required></label></div>
+    </form>
+    <div class="view" data-v="2" id="vPay">
+      <div class="pays">
+        <label class="pay"><input type="radio" name="pg" value="pix" checked><span><b>Pix</b><small>Aprovação na hora</small></span><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="#32bcad" stroke-width="2"><path d="M12 3 21 12 12 21 3 12Z"/><path d="M8 12h8"/></svg></span></label>
+        <label class="pay"><input type="radio" name="pg" value="cartao"><span><b>Cartão de crédito</b><small>Parcele no cartão</small></span><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span></label>
+        <label class="pay"><input type="radio" name="pg" value="boleto"><span><b>Boleto</b><small>Compensa em até 2 dias úteis</small></span><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M16 6v12M20 6v12"/></svg></span></label>
+      </div>
+      <p class="note" style="margin-top:14px">O pagamento é feito no ambiente seguro do Mercado Pago. Os dados do cartão não passam pelo site.</p>
+    </div>
+    <div class="view" data-v="3" id="vOk"></div>
+  </div>
+  <div class="cft" id="cft">
+    <div class="sum"><span>Subtotal</span><span id="sSub">R$ 0,00</span></div>
+    <div class="sum"><span>Frete</span><span>calculado no pagamento</span></div>
+    <div class="sum t"><span>Total</span><span id="sTot">R$ 0,00</span></div>
+    <button class="btn pink" id="cnext">Continuar</button>
+    <button class="back" id="cback" hidden>← Voltar</button>
+  </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<!-- 3. HERO: frasco que borrifa com a rolagem -->
+<style>
+.ph{position:absolute;overflow:hidden;border-radius:26px;background:var(--bg2)}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}img[data-px].in{opacity:1;transform:none}
+.hs{position:relative;height:250vh;background:linear-gradient(180deg,#fff 0,var(--bg) 100%)}
+.hsS{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,60px);padding:90px max(6vw,18px) 40px;max-width:1320px;margin:0 auto}
+.hsS::before{content:"";position:absolute;right:8%;top:50%;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle,var(--rose) 0,rgba(245,230,234,0) 68%);pointer-events:none}
+#mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.htx{position:relative;z-index:3}
+.eyeb{font-size:14px;color:var(--mute);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.eyeb::before{content:"";width:28px;height:1px;background:var(--gold)}
+.htx h1{font-size:clamp(40px,5.8vw,80px);font-weight:600;letter-spacing:-.045em;line-height:1.02}
+.htx h1 em{font-style:normal;color:var(--pink);font-weight:500}
+.htx p{max-width:28em;font-size:17.5px;color:var(--mute);margin:22px 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.notes span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);font-size:13.5px;opacity:0;transform:translateY(10px);transition:.7s cubic-bezier(.2,.8,.2,1)}
+.notes span.on{opacity:1;transform:none}
+.bw{position:relative;z-index:1;justify-self:center;width:min(100%,400px)}
+#bottle{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 90%;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
+#pump{transition:transform .14s ease-in}
+#bottle.press #pump{transform:translateY(9px)}
+#bottle.press{transform:rotate(-2deg)}
+.hint{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:12.5px;color:var(--mute);transition:opacity .4s}
+.hint i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:hint 1.8s ease-in-out infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(max-width:860px){.hs{height:220vh}.hsS{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:84px;gap:0}.bw{order:-1;width:min(52vw,240px);margin:0 0 0 auto}.hsS::before{right:-10%;top:28%;width:90vw}.htx h1{font-size:clamp(36px,10vw,52px)}.htx p{font-size:16px;margin:14px 0 20px}.notes{display:none}.hint{display:none}}
+</style>
+<section class="hs" id="topo">
+  <div class="hsS">
+    <canvas id="mist" aria-hidden="true"></canvas>
+    <div class="htx">
+      <p class="eyeb">Ibiza Beauty · Cosméticos</p>
+      <h1>A fragrância que <em>fica</em> em você.</h1>
+      <p>Perfumaria importada, body splashes, skincare e cuidados para os cabelos, escolhidos um a um e entregues com carinho.</p>
+      <div class="ctas">
+        <a class="btn" href="#vitrine">Ver a vitrine</a>
+        <a class="btn ghost" href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener">Grupo VIP</a>
+      </div>
+      <div class="notes" id="notes"><span>Baunilha</span><span>Flor de cacto</span><span>Âmbar</span><span>Almíscar</span></div>
+    </div>
+    <div class="bw">
+      <svg id="bottle" viewBox="0 0 300 500" role="img" aria-label="Frasco de perfume Ibiza Beauty">
+        <defs>
+          <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#b8976a"/><stop offset=".35" stop-color="#ead8b8"/><stop offset=".6" stop-color="#c8a97e"/><stop offset="1" stop-color="#9c7c52"/></linearGradient>
+          <linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fbf5f6" stop-opacity=".55"/><stop offset="1" stop-color="#f1dde4" stop-opacity=".9"/></linearGradient>
+          <linearGradient id="gLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d3dc"/><stop offset="1" stop-color="#e2a9ba"/></linearGradient>
+          <linearGradient id="gShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="gSh"><stop offset="0" stop-color="#6b4452" stop-opacity=".28"/><stop offset="1" stop-color="#6b4452" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="150" cy="478" rx="120" ry="14" fill="url(#gSh)"/>
+        <g id="pump">
+          <rect x="122" y="22" width="56" height="44" rx="9" fill="url(#gGold)"/>
+          <rect x="122" y="30" width="56" height="2" fill="#fff" opacity=".45"/>
+          <circle id="nz" cx="122" cy="44" r="3.2" fill="#7d6241"/>
+        </g>
+        <rect x="140" y="64" width="20" height="16" fill="#c8a97e"/>
+        <rect x="108" y="78" width="84" height="40" rx="6" fill="url(#gGold)"/>
+        <path d="M108 92h84M108 104h84" stroke="#fff" stroke-opacity=".35"/>
+        <rect x="34" y="116" width="232" height="356" rx="40" fill="url(#gGlass)" stroke="#e7d3da" stroke-width="1.5"/>
+        <rect x="50" y="196" width="200" height="262" rx="28" fill="url(#gLiq)" opacity=".7"/>
+        <rect x="50" y="196" width="200" height="10" rx="5" fill="#fff" opacity=".35"/>
+        <rect x="56" y="132" width="16" height="316" rx="8" fill="url(#gShine)" opacity=".8"/>
+        <rect x="240" y="150" width="6" height="250" rx="3" fill="#fff" opacity=".5"/>
+        <rect x="80" y="262" width="140" height="92" rx="4" fill="#fff" opacity=".88"/>
+        <text x="150" y="306" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="28" letter-spacing="9" fill="#2a2427">IBIZA</text>
+        <text x="150" y="330" text-anchor="middle" font-family="Poppins,sans-serif" font-size="9" letter-spacing="4.5" fill="#8a7e83">EAU DE PARFUM</text>
+        <path d="M118 340h64" stroke="#c8a97e"/>
+      </svg>
+    </div>
+    <div class="hint" id="hint"><span>Role para borrifar</span><i></i></div>
+  </div>
+</section>
+
+
+<!-- 4. FAIXA DE MARCAS -->
+<style>
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:18px 0;background:var(--bg2)}
+.mq{display:flex;gap:56px;width:max-content;color:var(--mute);animation:mq 60s linear infinite;font:500 clamp(18px,2vw,24px) Poppins,system-ui,sans-serif;white-space:nowrap}
+.mq span::after{content:"✦";margin-left:56px;color:var(--gold);font-size:.6em;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="marquee" aria-label="Marcas"><div class="mq" id="mq"></div></div>
+
+<!-- 5. CATEGORIAS (estilo destaques do Instagram) -->
+<style>
+.cats{display:flex;gap:clamp(14px,3vw,36px);overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 4px 10px;justify-content:space-between}
+.cat{flex:none;scroll-snap-align:start;display:grid;justify-items:center;gap:12px;border:0;background:none;color:inherit;cursor:pointer;font:400 15px Poppins,system-ui,sans-serif}
+.ring{width:clamp(92px,10vw,124px);aspect-ratio:1;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--gold),#ecdcc4 50%,var(--gold));transition:transform .35s}
+.ring img{width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);object-fit:cover;display:block}
+.cat:hover .ring{transform:translateY(-6px) rotate(-4deg)}
+</style>
+<section class="band" id="categorias">
+  <div class="wrap">
+    <h2>Navegue por <span class="script">categoria</span></h2>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<!-- 6. VITRINE com abas deslizantes + cards -->
+<style>
+#vitrine{background:linear-gradient(180deg,#fff,#fbf5f6)}
+.vhead{display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between;margin-bottom:34px}
+.ftabs{position:relative;display:flex;flex-wrap:wrap;gap:2px;padding:5px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.ftabs button{position:relative;z-index:1;border:0;background:none;color:inherit;font:400 14.5px Poppins,system-ui,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer;transition:color .3s}
+.ftabs button.on{color:#fff}
+.ftabs .pill{position:absolute;left:0;border-radius:999px;transition:transform .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1)}
+.ftabs .pill{background:var(--pink);top:5px;bottom:5px}
+@media(max-width:700px){.ftabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.ftabs button{flex:none}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.card{position:relative;border-radius:24px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s;transform-style:preserve-3d}
+.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(60,30,40,.35)}
+.card .ph{position:relative;aspect-ratio:4/5;border-radius:0;box-shadow:none}
+.card .body{padding:16px 18px 20px}
+.card .br{font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--mute)}
+.card h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:4px 0 4px}
+.card .price{font-size:18px;font-weight:600;margin-bottom:14px;white-space:nowrap}
+.card .row{display:flex;gap:8px}
+.card .row button,.card .row a{flex:1;justify-content:center;min-height:44px;padding:0 12px;font-size:14px}
+.card.hide{display:none}
+.tag{position:absolute;z-index:2;top:14px;left:14px;padding:5px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12.5px;font-weight:500}
+</style>
+<section class="band" id="vitrine">
+  <div class="wrap">
+    <div class="vhead">
+      <h2>A vitrine da <span class="script">Ibiza</span></h2>
+      <div class="ftabs" id="ftabs"><span class="pill" id="fpill"></span></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note" style="margin-top:22px">Preços de exemplo: troque pelos valores reais da loja.</p>
+  </div>
+</section>
+
+<!-- MODAL de visualização rápida -->
+<style>
+dialog{width:min(860px,94vw);padding:0;border:0;border-radius:30px;background:var(--bg2);color:var(--ink);box-shadow:0 50px 100px -30px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(20,10,15,.45);backdrop-filter:blur(6px)}
+dialog[open]{animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(20px)}}
+.qv{display:grid;grid-template-columns:1fr 1.1fr}
+.qv img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:top}
+.qv .in{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:12px}
+.qv h3{font-size:clamp(26px,3.2vw,34px);letter-spacing:-.03em}
+.qv ul{margin:0;padding-left:18px;color:var(--mute)}
+.qv .acts{display:grid;gap:10px;margin-top:auto}
+.qv .acts .btn{justify-content:center}
+.ml{background:#ffe600;border-color:#ffe600;color:#2d3277}
+.qclose{position:absolute;top:14px;right:14px;background:var(--glass);color:var(--ink);backdrop-filter:blur(10px)}
+@media(max-width:700px){.qv{grid-template-columns:1fr}.qv img{max-height:46vh;min-height:0}}
+</style>
+<dialog id="qv" aria-label="Detalhes do produto"></dialog>
+
+<!-- 7. SORTEIO DE NATAL -->
+<style>
+#sorteio{background:radial-gradient(120% 90% at 85% 10%,#fff 0,#f5e6ea 45%,#efd9e0 100%);color:var(--ink)}
+#sorteio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+#sorteio .ph{position:relative;aspect-ratio:3/4;max-width:440px;width:100%;justify-self:center}
+#sorteio p{color:var(--mute);max-width:32em}
+.cd{display:flex;gap:12px;margin:26px 0}
+.cd div{min-width:78px;padding:14px 10px;border-radius:18px;border:1px solid #fff;text-align:center;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);box-shadow:0 10px 24px -16px rgba(120,30,60,.4)}
+.cd b{display:block;font:600 clamp(28px,3.4vw,38px)/1 Poppins,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--mute)}
+#sorteio .btn{background:var(--pink);border-color:var(--pink);color:#fff}
+@media(max-width:760px){#sorteio .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="sorteio">
+  <div class="wrap">
+    <div class="ph"><img data-px src="img/sorteio-natal.jpg" alt="Cesta do sorteio de Natal Ibiza Beauty"></div>
+    <div>
+      <h2>Sorteio de <span class="script">Natal</span></h2>
+      <p>De 15/11 a 15/12, toda compra concorre a uma cesta recheada de cosméticos. Comprou, já está participando.</p>
+      <div class="cd" id="cd" aria-live="polite"></div>
+      <a class="btn" href="https://shopee.com.br/ibizabeautycosmeticos" target="_blank" rel="noopener">Garantir minha compra</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. ONDE COMPRAR -->
+<style>
+.chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px}
+.ch{position:relative;display:flex;flex-direction:column;gap:10px;min-height:220px;padding:26px;border-radius:26px;text-decoration:none;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:transform .35s}
+.ch:hover{transform:translateY(-6px)}
+.ch .ic svg{width:28px;height:28px}
+.ch .ic{width:56px;height:56px;border-radius:17px;box-shadow:0 10px 20px -10px rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font:600 22px Poppins,system-ui,sans-serif}
+.ch h3{font-size:22px}.ch p{margin:0;color:var(--mute);font-size:15px}
+.ch .go{margin-top:auto;font-weight:500;color:var(--pink)}
+.ch::after{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-80px;border-radius:50%;background:var(--c);opacity:.13;transition:transform .5s}
+.ch:hover::after{transform:scale(1.5)}
+.box{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:56px;padding:clamp(20px,3vw,32px);border-radius:30px;background:var(--rose)}
+.box img{width:clamp(120px,18vw,200px);aspect-ratio:1;object-fit:cover;border-radius:22px}
+.box h3{font-size:clamp(22px,2.4vw,30px)}.box p{margin:8px 0 0;color:var(--mute)}
+@media(max-width:560px){.box{grid-template-columns:1fr}}
+</style>
+<section class="band" id="comprar">
+  <div class="wrap">
+    <h2>Onde <span class="script">comprar</span></h2>
+    <div class="chan">
+      <a class="ch" style="--c:#ee4d2d" href="https://shopee.com.br/ibizabeautycosmeticos" target="_blank" rel="noopener"><span class="ic" style="background:#ee4d2d" data-icon="simple-icons:shopee">S</span><h3>Shopee</h3><p>Loja oficial com cupons, frete grátis e pagamento protegido.</p><span class="go">Abrir loja →</span></a>
+      <a class="ch" style="--c:#ffe600" id="mlLink" href="#" target="_blank" rel="noopener"><span class="ic" style="background:#ffe600;color:#2d3277" data-icon="simple-icons:mercadolibre,simple-icons:mercadopago">M</span><h3>Mercado Livre</h3><p>Compre com Mercado Pago e entrega rápida pelo Mercado Envios.</p><span class="go">Abrir loja →</span></a>
+      <a class="ch" style="--c:#25d366" href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener"><span class="ic" style="background:#25d366" data-icon="simple-icons:whatsapp">W</span><h3>Grupo VIP</h3><p>Novidades, reposições e promoções relâmpago primeiro no WhatsApp.</p><span class="go">Entrar no grupo →</span></a>
+      <a class="ch" style="--c:#d9306f" href="https://www.instagram.com/ibizabeautycosmeticos/" target="_blank" rel="noopener"><span class="ic" style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)" data-icon="simple-icons:instagram">IG</span><h3>Instagram</h3><p>Bastidores, pedidos embalados com carinho e lançamentos.</p><span class="go">@ibizabeautycosmeticos →</span></a>
+    </div>
+    <div class="box">
+      <img data-px src="img/ibiza-box.jpg" alt="Caixa de presente Ibiza Beauty">
+      <div><h3>Cada pedido sai embalado com carinho</h3><p>Caixa, laço e cheirinho de presente, mesmo quando o presente é para você.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9. RODAPÉ -->
+<style>
+footer{padding:56px max(5vw,16px) 40px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer .big{font:700 clamp(44px,9vw,120px)/.9 Poppins,system-ui,sans-serif;letter-spacing:-.04em}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer nav a{text-decoration:none;color:var(--mute)}
+.wa svg{width:30px;height:30px}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#25d366;color:#fff;box-shadow:0 14px 30px -10px rgba(37,211,102,.7);animation:pulse 2.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(37,211,102,0),0 14px 30px -10px rgba(37,211,102,.7)}}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="big">IBIZA</div>
+    <nav><a href="https://shopee.com.br/ibizabeautycosmeticos" target="_blank" rel="noopener">Shopee</a><a href="#comprar">Mercado Livre</a><a href="https://www.instagram.com/ibizabeautycosmeticos/" target="_blank" rel="noopener">Instagram</a><a href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener">WhatsApp</a></nav>
+  </div>
+  <p class="note wrap" style="margin-top:28px">© 2026 Ibiza Beauty Cosméticos · Beleza, cosméticos e cuidados pessoais.</p>
+</footer>
+<a class="wa" href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener" aria-label="Grupo VIP no WhatsApp"><span data-icon="simple-icons:whatsapp" style="display:grid"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12Z"/></svg></span></a>
+
+<script>
+{
+// ===== Integração: links das lojas (troque pelos links dos anúncios) =====
+const SHOPEE = 'https://shopee.com.br/ibizabeautycosmeticos';
+const mlSearch = q => 'https://lista.mercadolivre.com.br/' + encodeURIComponent(q.toLowerCase()).replace(/%20/g,'-');
+document.getElementById('mlLink').href = mlSearch('ibiza beauty cosmeticos');
+
+const P = [
+  {id:'vs-bare-vanilla',price:189.9,cat:'vs',brand:"VICTORIA'S SECRET",name:'Bare Vanilla Body Splash',img:'vs-bare-vanilla.jpg',tag:'Mais amado',d:'Baunilha cremosa e aconchegante, para perfumar o corpo o dia todo.',b:['Fragrância irresistível','Sensação de bem-estar','Beleza em cada detalhe']},
+  {id:'bbw-butterfly',price:169.9,cat:'bbw',brand:'BATH & BODY WORKS',name:'Butterfly Body Cream',img:'bbw-butterfly.jpg',tag:'Novidade',d:'Hidratação ultra cremosa com uma fragrância que faz você se sentir única.',b:['Hidrata profundamente','Pele macia e perfumada','Fragrância marcante']},
+  {id:'truss-frizz',price:219.9,cat:'cabelos',brand:'TRUSS PROFESSIONAL',name:'Kit Frizz Zero',img:'truss-frizz.jpg',tag:'Kit',d:'Shampoo e condicionador para cabelo alinhado, sem frizz e com brilho intenso.',b:['Brilho prolongado','Controle do frizz','Fios mais suaves e disciplinados']},
+  {id:'vela-cactus',price:249.9,cat:'casa',brand:'WHITE BARN',name:'Vela Cactus Blossom',img:'vela-cactus.jpg',tag:'Casa',d:'Aroma vibrante e tropical que transforma o ambiente: frescor, leveza e aconchego.',b:['Flor de cacto','Cítricos frescos','Baunilha e coco']},
+  {id:'arvore-natal',price:299.9,cat:'presentes',brand:'IBIZA BEAUTY',name:'Kit Presente de Natal',img:'arvore-natal.jpg',tag:'Natal',d:'Body splashes, perfumes e skincare para montar o presente perfeito.',b:['Opções para todos os estilos','Embalagem de presente Ibiza','Concorre ao sorteio de Natal']},
+  {id:'pov-balanca',price:129.9,cat:'skincare',brand:'SKINCARE',name:'Kit Skincare',img:'pov-balanca.jpg',tag:'Skincare',d:'Hidratantes, séruns e queridinhos coreanos para colocar a pele em primeiro lugar.',b:['Marcas nacionais e importadas','Rotina simples e eficaz','Novidades toda semana']}
+];
+const CATS = [
+  {k:'all',n:'Tudo'},{k:'vs',n:"Victoria's Secret",img:"vs-bare-vanilla.jpg",t:'Body splashes e cremes da Victoria\'s Secret.'},
+  {k:'bbw',n:'Bath & Body Works',img:'hl-bbw.png',t:'Cremes, splashes e velas da BBW.'},
+  {k:'cabelos',n:'Cabelos',img:'hl-cabelos.png',t:'Tratamento profissional Truss e mais.'},
+  {k:'skincare',n:'Skincare',img:'hl-skincare.png',t:'Rotina de pele completa.'},
+  {k:'casa',n:'Velas & Casa',img:'hl-bastidores.png',t:'Velas perfumadas White Barn.'},
+  {k:'presentes',n:'Presentes',img:'hl-pedidos.png',t:'Kits prontos para presentear.'}
+];
+const BRANDS=["Victoria's Secret",'Bath & Body Works','White Barn','Truss','Rituals','Torriden','Bioderma','Macadamia','Carolina Herrera','Natura'];
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ===== Loader =====
+const loader=$('#loader'),lq=$('.lq'),pct=$('#pct');let p=0;
+const tick=setInterval(()=>{p=Math.min(100,p+Math.random()*14+4);lq.style.setProperty('--f',(100-p)+'%');pct.textContent=Math.round(p);if(p>=100){clearInterval(tick);setTimeout(()=>{loader.classList.add('out');setTimeout(()=>loader.remove(),1000);revealAll()},250)}},reduce?1:60);
+
+// ===== Marquee =====
+$('#mq').innerHTML=[...BRANDS,...BRANDS].map(b=>`<span>${esc(b)}</span>`).join('');
+
+// ===== Fade suave ao aparecer =====
+function pixelate(img){img.classList.add('in')}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){pixelate(e.target);io.unobserve(e.target)}}),{rootMargin:'0px 0px -10% 0px'});
+function revealAll(){document.querySelectorAll('img[data-px]').forEach(i=>io.observe(i))}
+
+// ===== Navegação: abas que expandem (desktop) + bolha (mobile) =====
+function slide(pill,el){if(!el)return;pill.style.width=el.offsetWidth+'px';pill.style.transform=`translateX(${el.offsetLeft-4}px)`;pill.style.left='4px'}
+const tabs=[...document.querySelectorAll('#tabs > a')],bbs=[...document.querySelectorAll('#bb a')],bub=$('#bub');
+const moveBub=()=>{const a=bbs.find(x=>x.classList.contains('on'));if(a)bub.style.transform=`translateX(${a.offsetLeft+a.offsetWidth/2-25}px)`};
+const setSec=id=>{[...tabs,...bbs].forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+id));moveBub()};
+moveBub();
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setSec(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});
+['topo','categorias','vitrine','sorteio','comprar'].forEach(id=>so.observe(document.getElementById(id)));
+addEventListener('resize',()=>{moveBub();slide($('#fpill'),$('#ftabs button.on'))});
+
+
+// ===== Mega menu com "triângulo invisível" =====
+const mega=$('#mega'),mt=$('#megaTrigger'),ml=$('#megaList'),mp=$('#megaPanel');let hideT,last={x:0,y:0},pend;
+const mcats=CATS.filter(c=>c.img);
+ml.innerHTML=mcats.map((c,i)=>`<li><button role="menuitem" data-k="${c.k}" class="${i?'':'on'}">${esc(c.n)}</button></li>`).join('');
+const showCat=k=>{const c=mcats.find(c=>c.k===k);ml.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
+  mp.innerHTML=`<img src="img/${c.img}" alt=""><div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p><a href="#vitrine" data-go="${c.k}">Ver produtos →</a></div>`};
+showCat(mcats[0].k);
+const open=()=>{clearTimeout(hideT);mega.classList.add('open')},close=()=>{hideT=setTimeout(()=>mega.classList.remove('open'),220)};
+mt.addEventListener('mouseenter',open);mt.addEventListener('mouseleave',close);mega.addEventListener('mouseenter',open);mega.addEventListener('mouseleave',close);
+const sign=(a,b,c)=>(a.x-c.x)*(b.y-c.y)-(b.x-c.x)*(a.y-c.y);
+const inTri=(p,a,b,c)=>{const d1=sign(p,a,b),d2=sign(p,b,c),d3=sign(p,c,a);return!((d1<0||d2<0||d3<0)&&(d1>0||d2>0||d3>0))};
+ml.addEventListener('mousemove',e=>{const cur={x:e.clientX,y:e.clientY},r=mp.getBoundingClientRect();
+  const heading=inTri(cur,last,{x:r.left,y:r.top-20},{x:r.left,y:r.bottom+20});last=cur;
+  const b=e.target.closest('button');if(!b)return;clearTimeout(pend);
+  if(heading)pend=setTimeout(()=>showCat(b.dataset.k),260);else showCat(b.dataset.k)});
+mega.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){filter(g.dataset.go);mega.classList.remove('open')}});
+
+// ===== Categorias =====
+$('#cats').innerHTML=CATS.filter(c=>c.img).map(c=>`<button class="cat" data-k="${c.k}"><span class="ring"><img src="img/${c.img}" alt="" loading="lazy"></span>${esc(c.n)}</button>`).join('');
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b){filter(b.dataset.k);$('#vitrine').scrollIntoView()}});
+
+// ===== Vitrine =====
+$('#grid').innerHTML=P.map(p=>`<article class="card" data-cat="${p.cat}">
+  <div class="ph"><span class="tag">${esc(p.tag)}</span><img data-px src="img/${p.img}" alt="${esc(p.name)}" loading="lazy" width="350" height="440"></div>
+  <div class="body"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><div class="price">${brl(p.price)}</div>
+  <div class="row"><button class="btn ghost" data-qv="${p.id}">Detalhes</button><button class="btn" data-add="${p.id}">Adicionar</button></div></div></article>`).join('');
+const ft=$('#ftabs'),fp=$('#fpill');
+ft.insertAdjacentHTML('beforeend',CATS.map((c,i)=>`<button data-k="${c.k}" class="${i?'':'on'}">${esc(c.k==='vs'?'VS':c.k==='bbw'?'BBW':c.n)}</button>`).join(''));
+function filter(k){ft.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));slide(fp,ft.querySelector('button.on'));
+  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',k!=='all'&&c.dataset.cat!==k))}
+ft.addEventListener('click',e=>{const b=e.target.closest('button');b&&filter(b.dataset.k)});
+requestAnimationFrame(()=>slide(fp,ft.querySelector('button.on')));
+
+
+// ===== Modal =====
+const dlg=$('#qv');
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-qv]');if(!b)return;const p=P.find(p=>p.id===b.dataset.qv);
+  dlg.innerHTML=`<div class="qv"><img src="img/${p.img}" alt="${esc(p.name)}"><div class="in"><div class="br note">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div style="font-size:26px;font-weight:600">${brl(p.price)}</div><div class="acts"><button class="btn pink" data-add="${p.id}">Adicionar à sacola</button><button class="btn" data-buy="${p.id}">Comprar agora</button></div></div></div>
+  <button class="iconbtn qclose" aria-label="Fechar">✕</button>`;
+  dlg.showModal()});
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.qclose'))dlg.close()});
+// ===== Sacola + Checkout =====
+// Depois de publicar a função de pagamento (Supabase + Mercado Pago), cole a URL dela aqui:
+const CHECKOUT_URL = ''; // ex.: 'https://SEU-PROJETO.supabase.co/functions/v1/checkout'
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem('ibiza-cart') || '{}') || {}; } catch (e) { cart = {}; }
+const save = () => { try { localStorage.setItem('ibiza-cart', JSON.stringify(cart)); } catch (e) {} };
+const lines = () => Object.entries(cart).map(([id, q]) => ({ p: P.find(p => p.id === id), q })).filter(l => l.p && l.q > 0);
+const total = () => lines().reduce((t, l) => t + l.p.price * l.q, 0);
+let step = 0;
+const toast = msg => { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 1800); };
+function renderCart() {
+  const n = lines().reduce((t, l) => t + l.q, 0);
+  $('#cnt').textContent = n;
+  const L = lines();
+  $('#vItems').innerHTML = L.length ? L.map(({ p, q }) => `<div class="it"><img src="img/${p.img}" alt=""><div><b>${esc(p.name)}</b><small>${esc(p.brand)}</small><br><span class="qty"><button data-dec="${p.id}" aria-label="Diminuir">−</button><span>${q}</span><button data-inc="${p.id}" aria-label="Aumentar">+</button></span></div><span class="pr">${brl(p.price * q)}</span></div>`).join('')
+    : `<div class="empty"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><p>Sua sacola está vazia.</p><a class="btn ghost" href="#vitrine" data-close>Ver a vitrine</a></div>`;
+  $('#sSub').textContent = brl(total()); $('#sTot').textContent = brl(total());
+  if (step === 0) $('#cnext').disabled = !L.length;
+}
+function go(n) {
+  step = n;
+  document.querySelectorAll('.cart .view').forEach(v => v.classList.toggle('on', +v.dataset.v === n));
+  document.querySelectorAll('#steps span').forEach((s, i) => s.classList.toggle('on', i <= Math.min(n, 2)));
+  $('#ctitle').textContent = ['Sua sacola', 'Entrega', 'Pagamento', 'Pedido'][n];
+  $('#cnext').textContent = ['Continuar', 'Ir para pagamento', 'Pagar ' + brl(total()), 'Continuar comprando'][n];
+  $('#cback').hidden = !(n === 1 || n === 2);
+  $('#cnext').disabled = n === 0 && !lines().length;
+}
+const openCart = () => { document.body.classList.add('copen'); renderCart(); go(step === 3 ? 0 : step); };
+const closeCart = () => document.body.classList.remove('copen');
+function add(id, silent) {
+  cart[id] = (cart[id] || 0) + 1; save(); renderCart();
+  const b = $('#bagBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  if (!silent) toast('Adicionado à sacola ✓');
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-add]'), bu = e.target.closest('[data-buy]');
+  if (a) { add(a.dataset.add); }
+  if (bu) { add(bu.dataset.buy, true); dlg.open && dlg.close(); step = 0; openCart(); }
+  const inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]');
+  if (inc) { cart[inc.dataset.inc]++; save(); renderCart(); }
+  if (dec) { cart[dec.dataset.dec]--; if (cart[dec.dataset.dec] <= 0) delete cart[dec.dataset.dec]; save(); renderCart(); }
+  if (e.target.closest('[data-close]')) closeCart();
+});
+$('#bagBtn').onclick = openCart; $('#cclose').onclick = closeCart; $('#scrim').onclick = closeCart;
+addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
+$('#cback').onclick = () => go(step - 1);
+const form = $('#vShip');
+const masks = { fone: v => v.replace(/\D/g, '').slice(0, 11).replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d{1,4})$/, '$1-$2'), cep: v => v.replace(/\D/g, '').slice(0, 8).replace(/^(\d{5})(\d)/, '$1-$2'), uf: v => v.replace(/[^a-z]/gi, '').toUpperCase() };
+form.addEventListener('input', e => { const m = masks[e.target.name]; if (m) e.target.value = m(e.target.value); e.target.classList.remove('bad'); });
+form.addEventListener('submit', e => e.preventDefault());
+try { const saved = JSON.parse(localStorage.getItem('ibiza-ship') || '{}'); for (const k in saved) if (form.elements[k]) form.elements[k].value = saved[k]; } catch (e) {}
+function validShip() {
+  let ok = true;
+  for (const el of form.elements) { if (!el.name) continue; const bad = el.required && !el.value.trim() || (el.name === 'email' && el.value && !/^\S+@\S+\.\S+$/.test(el.value)) || (el.name === 'cep' && el.value.replace(/\D/g, '').length !== 8); el.classList.toggle('bad', bad); if (bad && ok) { el.focus(); ok = false; } }
+  if (ok) { const d = Object.fromEntries(new FormData(form)); try { localStorage.setItem('ibiza-ship', JSON.stringify(d)); } catch (e) {} }
+  return ok;
+}
+$('#cnext').onclick = () => {
+  if (step === 0) return go(1);
+  if (step === 1) { if (validShip()) go(2); else toast('Preencha os campos destacados'); return; }
+  if (step === 2) {
+    const pg = document.querySelector('input[name=pg]:checked').value;
+    const d = Object.fromEntries(new FormData(form));
+    const items = lines().map(l => l.p.id + ':' + l.q).join(',');
+    if (CHECKOUT_URL) {
+      const u = new URL(CHECKOUT_URL);
+      u.searchParams.set('itens', items); u.searchParams.set('pg', pg);
+      for (const k of ['nome', 'email', 'fone', 'cep', 'rua', 'num', 'comp', 'bairro', 'cidade', 'uf']) u.searchParams.set(k, d[k] || '');
+      const a = document.createElement('a'); a.href = u.toString(); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+      $('#vOk').innerHTML = `<div class="ok"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 style="font-size:24px">Quase lá, ${esc(d.nome.split(' ')[0])}!</h3><p class="note">Abrimos a página segura do Mercado Pago para você concluir o pagamento por ${pg === 'pix' ? 'Pix' : pg === 'boleto' ? 'boleto' : 'cartão'}.</p></div>`;
+    } else {
+      $('#vOk').innerHTML = `<div class="ok"><div class="ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 style="font-size:24px">Pedido montado!</h3><p class="note">Modo demonstração: o pagamento ainda não está ligado. Assim que o Mercado Pago for conectado, este botão abre o Pix, o cartão ou o boleto de verdade.</p><p style="font-size:14px">${lines().map(l => `${l.q}× ${esc(l.p.name)}`).join('<br>')}<br><b>Total: ${brl(total())}</b></p></div>`;
+    }
+    go(3); return;
+  }
+  if (step === 3) { if (CHECKOUT_URL) { cart = {}; save(); renderCart(); } closeCart(); step = 0; }
+};
+renderCart();
+
+
+// ===== Hero: borrifada do perfume ligada à rolagem =====
+const hs = $('#topo'), cv = $('#mist'), cx = cv.getContext('2d'), bottle = $('#bottle'), nz = $('#nz');
+const notes = [...document.querySelectorAll('#notes span')], hint = $('#hint');
+let W = 0, H = 0, DPR = 1, parts = [], running = false;
+const sizeCv = () => { DPR = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); };
+const ro = new ResizeObserver(sizeCv); ro.observe(cv);
+// sprite de névoa suave
+const sp = document.createElement('canvas'); sp.width = sp.height = 64;
+{ const g = sp.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  rg.addColorStop(0, 'rgba(214,150,172,.55)'); rg.addColorStop(.45, 'rgba(232,190,204,.25)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, 64, 64); }
+function emit(n) {
+  const c = cv.getBoundingClientRect(), b = nz.getBoundingClientRect();
+  const ox = b.left + b.width / 2 - c.left, oy = b.top + b.height / 2 - c.top, k = W < 700 ? .6 : 1;
+  for (let i = 0; i < n; i++) {
+    const a = Math.PI + (Math.random() - .5) * .55 - .12, sp0 = (4 + Math.random() * 11) * k, mist = Math.random() < .88;
+    parts.push({ x: ox, y: oy, vx: Math.cos(a) * sp0, vy: Math.sin(a) * sp0, r: mist ? 6 + Math.random() * 10 : .8 + Math.random() * 1.6, g: mist ? 1.025 : 1, life: 0, max: 70 + Math.random() * 70, mist, d: i / n * 18 });
+  }
+  if (!running) { running = true; requestAnimationFrame(loop); }
+}
+function loop() {
+  cx.clearRect(0, 0, W, H);
+  parts = parts.filter(p => p.life < p.max);
+  for (const p of parts) {
+    if (p.d > 0) { p.d--; continue; }
+    p.life++; p.x += p.vx; p.y += p.vy; p.vx *= .955; p.vy = p.vy * .955 - .012; p.r *= p.g;
+    const t = p.life / p.max, al = (t < .1 ? t / .1 : 1 - t) * (p.mist ? .9 : .7);
+    cx.globalAlpha = Math.max(0, al);
+    if (p.mist) cx.drawImage(sp, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+    else { cx.fillStyle = '#c98aa1'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+  }
+  cx.globalAlpha = 1;
+  if (parts.length) requestAnimationFrame(loop); else running = false;
+}
+const marks = [.03, .3, .58]; let fired = [false, false, false];
+function spray() { bottle.classList.add('press'); setTimeout(() => emit(W < 700 ? 140 : 240), 90); setTimeout(() => bottle.classList.remove('press'), 260); }
+function onScroll() {
+  const r = hs.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  marks.forEach((m, i) => { if (p >= m && !fired[i]) { fired[i] = true; spray(); } if (p < m - .02) fired[i] = false; });
+  notes.forEach((n, i) => n.classList.toggle('on', p > .05 + i * .1));
+  hint.style.opacity = p > .02 ? 0 : 1;
+  bottle.style.translate = `0 ${p * -24}px`;
+}
+if (reduce) notes.forEach(n => n.classList.add('on'));
+else { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+
+
+// ===== Contagem regressiva =====
+const end=new Date('2026-12-15T23:59:59-03:00'),cd=$('#cd');
+const upd=()=>{let s=Math.max(0,(end-Date.now())/1000|0);const v=[[s/86400|0,'dias'],[s%86400/3600|0,'horas'],[s%3600/60|0,'min'],[s%60,'seg']];
+  cd.innerHTML=s?v.map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join(''):'<div><b>Encerrado</b><span>aguarde o resultado</span></div>'};
+upd();setInterval(upd,1000);
+}
+</script>
+<script type="module">
+// Logos oficiais carregados da biblioteca Iconify (Simple Icons). Se falhar, fica a letra.
+const cache={};
+const get=n=>{const[set,name]=n.split(':');return cache[n]??=import(`https://cdn.jsdelivr.net/npm/@iconify-icons/${set}@1/${name}.js/+esm`).then(m=>m.default)};
+for(const el of document.querySelectorAll('[data-icon]')){
+  for(const n of el.dataset.icon.split(',')){
+    try{const d=await get(n);if(!d||!d.body)continue;el.innerHTML=`<svg viewBox="0 0 ${d.width||24} ${d.height||24}" fill="currentColor" aria-hidden="true">${d.body}</svg>`;break}catch(e){}
+  }
+}
+</script>
+</body>
+</html>
