@@ -27,6 +27,18 @@ a{color:inherit}
 .btn:hover{transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--ink)}.btn.pink{background:var(--pink);border-color:var(--pink);color:#fff}
 :focus-visible{outline:2px solid var(--pink);outline-offset:3px}
 .note{font-size:13px;color:var(--mute)}
+/* ---- acabamento: botões, ícones, entrada e 3D ---- */
+.btn{position:relative;overflow:hidden;isolation:isolate;letter-spacing:.01em;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s,background .35s,color .35s,border-color .35s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.32) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.btn:hover::before{transform:translateX(120%)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 28px -16px rgba(42,36,39,.5)}
+.btn:active{transform:translateY(0) scale(.97);transition-duration:.12s}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn .arr{transition:transform .4s cubic-bezier(.2,.8,.2,1)}.btn:hover .arr{transform:translateX(4px)}
+.iconbtn{transition:transform .3s,background .3s}.iconbtn:hover{transform:rotate(90deg)}
+[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*90ms),transform .9s cubic-bezier(.2,.8,.2,1) calc(var(--i,0)*90ms)}
+[data-rv].in{opacity:1;transform:none}
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:13.5px;color:var(--mute)}.kicker::before{content:"";width:28px;height:1px;background:var(--gold)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -36,11 +48,14 @@ a{color:inherit}
 <style>
 #loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:clip-path .9s cubic-bezier(.77,0,.18,1)}
 #loader.out{clip-path:inset(0 0 100% 0)}
+.ld{display:grid;justify-items:center;gap:22px}.ld img{width:96px;height:96px;border-radius:50%;box-shadow:0 20px 40px -20px rgba(60,30,40,.4);animation:lfl 1.4s ease-in-out infinite alternate}
+@keyframes lfl{to{transform:translateY(-6px)}}
+.lbar{width:140px;height:1.5px;background:var(--line);overflow:hidden;border-radius:2px}.lbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
 .lq{position:relative;font:600 clamp(56px,12vw,130px)/1 Poppins,system-ui,sans-serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px var(--line)}
 .lq::after{content:"IBIZA";position:absolute;inset:0;color:var(--ink);-webkit-text-stroke:0;clip-path:inset(var(--f,100%) 0 0 0);transition:clip-path .15s linear}
 .lq small{position:absolute;left:0;right:0;top:100%;margin-top:10px;text-align:center;font:500 12px Poppins,system-ui,sans-serif;letter-spacing:.5em;color:var(--mute);-webkit-text-stroke:0}
 </style>
-<div id="loader" aria-hidden="true"><div class="lq">IBIZA<small>BEAUTY · <span id="pct">0</span>%</small></div></div>
+<div id="loader" aria-hidden="true"><div class="ld"><img src="img/logo.png" alt=""><span class="lbar"><i id="lbar"></i></span></div></div>
 
 <!-- 2. NAV DE VIDRO LÍQUIDO + MEGA MENU -->
 <style>
@@ -155,7 +170,7 @@ body.copen .scrim{opacity:1;visibility:visible}body.copen .cart{transform:none;v
 </style>
 <div class="scrim" id="scrim"></div>
 <aside class="cart" id="cart" aria-label="Sacola de compras">
-  <div class="chd"><h3 id="ctitle">Sua sacola</h3><button class="iconbtn" id="cclose" aria-label="Fechar sacola">✕</button></div>
+  <div class="chd"><h3 id="ctitle">Sua sacola</h3><button class="iconbtn" id="cclose" aria-label="Fechar sacola"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
   <div class="steps" id="steps"><span class="on"></span><span></span><span></span></div>
   <div class="cbody">
     <div class="view on" data-v="0" id="vItems"></div>
@@ -225,7 +240,7 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
       <h1>A fragrância que <em>fica</em> em você.</h1>
       <p>Perfumaria importada, body splashes, skincare e cuidados para os cabelos, escolhidos um a um e entregues com carinho.</p>
       <div class="ctas">
-        <a class="btn" href="#vitrine">Ver a vitrine</a>
+        <a class="btn" href="#vitrine">Ver a vitrine<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn ghost" href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener">Grupo VIP</a>
       </div>
       <div class="notes" id="notes"><span>Baunilha</span><span>Flor de cacto</span><span>Âmbar</span><span>Almíscar</span></div>
@@ -325,11 +340,11 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
 .cat{flex:none;scroll-snap-align:start;display:grid;justify-items:center;gap:12px;border:0;background:none;color:inherit;cursor:pointer;font:400 15px Poppins,system-ui,sans-serif}
 .ring{width:clamp(92px,10vw,124px);aspect-ratio:1;border-radius:50%;padding:4px;background:linear-gradient(135deg,var(--gold),#ecdcc4 50%,var(--gold));transition:transform .35s}
 .ring img{width:100%;height:100%;border-radius:50%;border:4px solid var(--bg);object-fit:cover;display:block}
-.cat:hover .ring{transform:translateY(-6px) rotate(-4deg)}
+.cats{perspective:800px}.ring{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}.cat:hover .ring{transform:translateY(-8px) rotateY(18deg) rotateX(6deg);box-shadow:-14px 22px 30px -18px rgba(60,30,40,.45)}
 </style>
 <section class="band" id="categorias">
   <div class="wrap">
-    <h2>Navegue por <span class="script">categoria</span></h2>
+    <div data-rv><p class="kicker">Coleções</p><h2>Navegue por <span class="script">categoria</span></h2></div>
     <div class="cats" id="cats"></div>
   </div>
 </section>
@@ -346,7 +361,7 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
 @media(max-width:700px){.ftabs{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}.ftabs button{flex:none}}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
 .card{position:relative;border-radius:24px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s;transform-style:preserve-3d}
-.card:hover{transform:translateY(-4px);box-shadow:0 24px 40px -28px rgba(60,30,40,.35)}
+.card:hover{box-shadow:0 34px 50px -30px rgba(60,30,40,.4)}
 .card .ph{position:relative;aspect-ratio:4/5;border-radius:0;box-shadow:none}
 .card .body{padding:16px 18px 20px}
 .card .br{font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--mute)}
@@ -355,12 +370,16 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
 .card .row{display:flex;gap:8px}
 .card .row button,.card .row a{flex:1;justify-content:center;min-height:44px;padding:0 12px;font-size:14px}
 .card.hide{display:none}
+.card{transform-style:preserve-3d;will-change:transform}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.45),transparent 45%);opacity:0;transition:opacity .4s}
+.card:hover::after{opacity:1}
+.card .ph img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}.card:hover .ph img{transform:scale(1.05)}
 .tag{position:absolute;z-index:2;top:14px;left:14px;padding:5px 12px;border-radius:999px;background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12.5px;font-weight:500}
 </style>
 <section class="band" id="vitrine">
   <div class="wrap">
     <div class="vhead">
-      <h2>A vitrine da <span class="script">Ibiza</span></h2>
+      <div data-rv><p class="kicker">Mais procurados</p><h2>A vitrine da <span class="script">Ibiza</span></h2></div>
       <div class="ftabs" id="ftabs"><span class="pill" id="fpill"></span></div>
     </div>
     <div class="grid" id="grid"></div>
@@ -391,7 +410,8 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
 <style>
 #sorteio{background:radial-gradient(120% 90% at 85% 10%,#fff 0,#f5e6ea 45%,#efd9e0 100%);color:var(--ink)}
 #sorteio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-#sorteio .ph{position:relative;aspect-ratio:3/4;max-width:440px;width:100%;justify-self:center}
+#sorteio .wrap{perspective:1400px}
+#sorteio .ph{position:relative;aspect-ratio:3/4;max-width:440px;width:100%;justify-self:center;transform:rotateX(var(--rx,14deg)) rotateY(var(--ry,-12deg));box-shadow:calc(var(--ry-n,12)*-1.5px) 40px 60px -30px rgba(90,40,60,.45);transition:transform .2s linear}
 #sorteio p{color:var(--mute);max-width:32em}
 .cd{display:flex;gap:12px;margin:26px 0}
 .cd div{min-width:78px;padding:14px 10px;border-radius:18px;border:1px solid #fff;text-align:center;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);box-shadow:0 10px 24px -16px rgba(120,30,60,.4)}
@@ -404,10 +424,10 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
   <div class="wrap">
     <div class="ph"><img data-px src="img/sorteio-natal.jpg" alt="Cesta do sorteio de Natal Ibiza Beauty"></div>
     <div>
-      <h2>Sorteio de <span class="script">Natal</span></h2>
+      <div data-rv><p class="kicker">15/11 a 15/12</p><h2>Sorteio de <span class="script">Natal</span></h2></div>
       <p>De 15/11 a 15/12, toda compra concorre a uma cesta recheada de cosméticos. Comprou, já está participando.</p>
       <div class="cd" id="cd" aria-live="polite"></div>
-      <a class="btn" href="https://shopee.com.br/ibizabeautycosmeticos" target="_blank" rel="noopener">Garantir minha compra</a>
+      <a class="btn" href="#vitrine">Escolher meus produtos<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -416,7 +436,9 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
 <style>
 .chan{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px}
 .ch{position:relative;display:flex;flex-direction:column;gap:10px;min-height:220px;padding:26px;border-radius:26px;text-decoration:none;overflow:hidden;background:var(--bg2);border:1px solid var(--line);transition:transform .35s}
-.ch:hover{transform:translateY(-6px)}
+.ch{perspective:600px}.ch:hover{transform:translateY(-6px)}
+.ch .ic{transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}.ch:hover .ic{transform:rotateY(-24deg) rotateX(10deg) translateZ(20px);box-shadow:14px 18px 24px -12px rgba(0,0,0,.35)}
+.ch .go{display:inline-flex;align-items:center;gap:6px}.ch .go::after{content:"→";transition:transform .4s}.ch:hover .go::after{transform:translateX(4px)}
 .ch .ic svg{width:28px;height:28px}
 .ch .ic{width:56px;height:56px;border-radius:17px;box-shadow:0 10px 20px -10px rgba(0,0,0,.35);display:grid;place-items:center;color:#fff;font:600 22px Poppins,system-ui,sans-serif}
 .ch h3{font-size:22px}.ch p{margin:0;color:var(--mute);font-size:15px}
@@ -424,21 +446,39 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
 .ch::after{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-80px;border-radius:50%;background:var(--c);opacity:.13;transition:transform .5s}
 .ch:hover::after{transform:scale(1.5)}
 .box{display:grid;grid-template-columns:auto 1fr;gap:clamp(20px,4vw,48px);align-items:center;margin-top:56px;padding:clamp(20px,3vw,32px);border-radius:30px;background:var(--rose)}
-.box img{width:clamp(120px,18vw,200px);aspect-ratio:1;object-fit:cover;border-radius:22px}
+.g3{width:220px;height:230px;padding-top:30px;display:grid;place-items:center;perspective:900px}
+.gb{--s:110px;position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(35deg);animation:gspin 14s linear infinite}
+@keyframes gspin{to{transform:rotateX(-22deg) rotateY(395deg)}}
+.gb .f{position:absolute;inset:0;background:linear-gradient(135deg,#fff,#f3dde4);border:1px solid rgba(181,87,122,.12)}
+.gb .f::before,.gb .f::after{content:"";position:absolute;background:linear-gradient(90deg,#b8976a,#f1e2c4,#b8976a)}
+.gb .f::before{left:calc(50% - 7px);top:0;bottom:0;width:14px}
+.gb .fr{transform:translateZ(calc(var(--s)/2))}.gb .bk{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.gb .lf{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.gb .rt{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.gb .bt{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));background:#e9cdd6}.gb .bt::before{display:none}
+.lid{position:absolute;inset:-4px;height:26px;transform-style:preserve-3d;transform:translateY(-10px);transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.lid .f{height:26px;background:linear-gradient(135deg,#fff,#f6e6eb)}
+.lid .fr{transform:translateZ(calc(var(--s)/2 + 4px))}.lid .bk{transform:rotateY(180deg) translateZ(calc(var(--s)/2 + 4px))}
+.lid .lf,.lid .rt{width:calc(var(--s) + 8px)}.lid .lf{transform:rotateY(-90deg) translateZ(calc(var(--s)/2 + 4px))}.lid .rt{transform:rotateY(90deg) translateZ(calc(var(--s)/2 + 4px))}
+.lid .tp{height:calc(var(--s) + 8px);top:calc((var(--s) + 8px)/-2);transform:rotateX(90deg)}
+.lid .tp::after{top:calc(50% - 7px);left:0;right:0;height:14px}.lid .f:not(.tp)::after{display:none}.gb>.f::after{display:none}
+.bow{position:absolute;left:50%;top:0;width:0;height:0;transform-style:preserve-3d}.bow2{transform:rotateY(90deg)}
+.bow i{position:absolute;width:30px;height:20px;border:4px solid #c6a77b;border-radius:50%;top:-18px}
+.bow i:first-child{right:-2px;transform:rotate(-28deg)}.bow i:last-child{left:-2px;transform:rotate(28deg)}
+.box:hover .lid{transform:translateY(-34px) rotateX(-12deg)}
 .box h3{font-size:clamp(22px,2.4vw,30px)}.box p{margin:8px 0 0;color:var(--mute)}
 @media(max-width:560px){.box{grid-template-columns:1fr}}
 </style>
 <section class="band" id="comprar">
   <div class="wrap">
-    <h2>Onde <span class="script">comprar</span></h2>
-    <div class="chan">
-      <a class="ch" style="--c:#ee4d2d" href="https://shopee.com.br/ibizabeautycosmeticos" target="_blank" rel="noopener"><span class="ic" style="background:#ee4d2d" data-icon="simple-icons:shopee">S</span><h3>Shopee</h3><p>Loja oficial com cupons, frete grátis e pagamento protegido.</p><span class="go">Abrir loja →</span></a>
-      <a class="ch" style="--c:#ffe600" id="mlLink" href="#" target="_blank" rel="noopener"><span class="ic" style="background:#ffe600;color:#2d3277" data-icon="simple-icons:mercadolibre,simple-icons:mercadopago">M</span><h3>Mercado Livre</h3><p>Compre com Mercado Pago e entrega rápida pelo Mercado Envios.</p><span class="go">Abrir loja →</span></a>
-      <a class="ch" style="--c:#25d366" href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener"><span class="ic" style="background:#25d366" data-icon="simple-icons:whatsapp">W</span><h3>Grupo VIP</h3><p>Novidades, reposições e promoções relâmpago primeiro no WhatsApp.</p><span class="go">Entrar no grupo →</span></a>
-      <a class="ch" style="--c:#d9306f" href="https://www.instagram.com/ibizabeautycosmeticos/" target="_blank" rel="noopener"><span class="ic" style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)" data-icon="simple-icons:instagram">IG</span><h3>Instagram</h3><p>Bastidores, pedidos embalados com carinho e lançamentos.</p><span class="go">@ibizabeautycosmeticos →</span></a>
+    <div data-rv><p class="kicker">Canais oficiais</p><h2>Onde <span class="script">comprar</span></h2></div>
+    <div class="chan" data-rv>
+      <a class="ch" style="--c:#ee4d2d" href="https://shopee.com.br/ibizabeautycosmeticos" target="_blank" rel="noopener"><span class="ic" style="background:#ee4d2d" data-icon="simple-icons:shopee">S</span><h3>Shopee</h3><p>Loja oficial com cupons, frete grátis e pagamento protegido.</p><span class="go">Abrir loja</span></a>
+      <a class="ch" style="--c:#ffe600" id="mlLink" href="#" target="_blank" rel="noopener"><span class="ic" style="background:#ffe600;color:#2d3277" data-icon="simple-icons:mercadolibre,simple-icons:mercadopago">M</span><h3>Mercado Livre</h3><p>Compre com Mercado Pago e entrega rápida pelo Mercado Envios.</p><span class="go">Abrir loja</span></a>
+      <a class="ch" style="--c:#25d366" href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener"><span class="ic" style="background:#25d366" data-icon="simple-icons:whatsapp">W</span><h3>Grupo VIP</h3><p>Novidades, reposições e promoções relâmpago primeiro no WhatsApp.</p><span class="go">Entrar no grupo</span></a>
+      <a class="ch" style="--c:#d9306f" href="https://www.instagram.com/ibizabeautycosmeticos/" target="_blank" rel="noopener"><span class="ic" style="background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)" data-icon="simple-icons:instagram">IG</span><h3>Instagram</h3><p>Bastidores, pedidos embalados com carinho e lançamentos.</p><span class="go">@ibizabeautycosmeticos</span></a>
     </div>
     <div class="box">
-      <img data-px src="img/ibiza-box.jpg" alt="Caixa de presente Ibiza Beauty">
+      <div class="g3" aria-hidden="true"><div class="gb"><div class="f fr"></div><div class="f bk"></div><div class="f lf"></div><div class="f rt"></div><div class="f bt"></div><div class="lid"><div class="f tp"></div><div class="f fr"></div><div class="f bk"></div><div class="f lf"></div><div class="f rt"></div><div class="bow"><i></i><i></i></div><div class="bow bow2"><i></i><i></i></div></div></div></div>
       <div><h3>Cada pedido sai embalado com carinho</h3><p>Caixa, laço e cheirinho de presente, mesmo quando o presente é para você.</p></div>
     </div>
   </div>
@@ -448,7 +488,9 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
 <style>
 footer{padding:56px max(5vw,16px) 40px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-footer .big{font:700 clamp(44px,9vw,120px)/.9 Poppins,system-ui,sans-serif;letter-spacing:-.04em}
+footer .big{font:700 clamp(44px,9vw,120px)/.9 Poppins,system-ui,sans-serif;letter-spacing:-.04em;background:linear-gradient(100deg,#9c7c52,#ecdcc0 35%,#b8976a 55%,#f3e6cf 75%,#9c7c52);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 8s ease-in-out infinite alternate}
+@keyframes gold{to{background-position:100% 0}}
+footer nav a{transition:color .3s}footer nav a:hover{color:var(--ink)}
 footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 footer nav a{text-decoration:none;color:var(--mute)}
 .wa svg{width:30px;height:30px}
@@ -493,8 +535,8 @@ const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ===== Loader =====
-const loader=$('#loader'),lq=$('.lq'),pct=$('#pct');let p=0;
-const tick=setInterval(()=>{p=Math.min(100,p+Math.random()*14+4);lq.style.setProperty('--f',(100-p)+'%');pct.textContent=Math.round(p);if(p>=100){clearInterval(tick);setTimeout(()=>{loader.classList.add('out');setTimeout(()=>loader.remove(),1000);revealAll()},250)}},reduce?1:60);
+const loader=$('#loader'),lbar=$('#lbar');let p=0;
+const tick=setInterval(()=>{p=Math.min(100,p+Math.random()*14+4);lbar.style.width=p+'%';if(p>=100){clearInterval(tick);setTimeout(()=>{loader.classList.add('out');setTimeout(()=>loader.remove(),1000);revealAll()},250)}},reduce?1:60);
 
 // ===== Marquee =====
 $('#mq').innerHTML=[...BRANDS,...BRANDS].map(b=>`<span>${esc(b)}</span>`).join('');
@@ -537,7 +579,7 @@ $('#cats').innerHTML=CATS.filter(c=>c.img).map(c=>`<button class="cat" data-k="$
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b){filter(b.dataset.k);$('#vitrine').scrollIntoView()}});
 
 // ===== Vitrine =====
-$('#grid').innerHTML=P.map(p=>`<article class="card" data-cat="${p.cat}">
+$('#grid').innerHTML=P.map((p,i)=>`<article class="card" data-cat="${p.cat}" data-rv style="--i:${i%4}">
   <div class="ph"><span class="tag">${esc(p.tag)}</span><img data-px src="img/${p.img}" alt="${esc(p.name)}" loading="lazy" width="350" height="440"></div>
   <div class="body"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><div class="price">${brl(p.price)}</div>
   <div class="row"><button class="btn ghost" data-qv="${p.id}">Detalhes</button><button class="btn" data-add="${p.id}">Adicionar</button></div></div></article>`).join('');
@@ -554,7 +596,7 @@ const dlg=$('#qv');
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-qv]');if(!b)return;const p=P.find(p=>p.id===b.dataset.qv);
   dlg.innerHTML=`<div class="qv"><img src="img/${p.img}" alt="${esc(p.name)}"><div class="in"><div class="br note">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   <div style="font-size:26px;font-weight:600">${brl(p.price)}</div><div class="acts"><button class="btn pink" data-add="${p.id}">Adicionar à sacola</button><button class="btn" data-buy="${p.id}">Comprar agora</button></div></div></div>
-  <button class="iconbtn qclose" aria-label="Fechar">✕</button>`;
+  <button class="iconbtn qclose" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
   dlg.showModal()});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.qclose'))dlg.close()});
 // ===== Sacola + Checkout =====
@@ -693,6 +735,25 @@ if (reduce) notes.forEach(n => n.classList.add('on'));
 else { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
 
 
+// ===== Entrada suave =====
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-rv]').forEach(el=>reduce?el.classList.add('in'):rio.observe(el));
+if(!reduce&&matchMedia('(hover:hover)').matches){
+  // cards: inclinação leve + brilho
+  document.querySelectorAll('.card').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
+      c.style.transition='box-shadow .4s';c.style.transform=`perspective(1000px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg) translateY(-6px)`});
+    c.addEventListener('mouseleave',()=>{c.style.transition='transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s';c.style.transform=''})});
+  // frasco acompanha o mouse em 3D
+  const bw=$('.bw');bw.style.perspective='900px';bottle.parentElement.style.transformStyle='preserve-3d';
+  $('.hsS').addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;bw.style.transform=`rotateY(${x*14}deg) rotateX(${-y*8}deg)`});
+  bw.style.transition='transform .8s cubic-bezier(.2,.8,.2,1)';
+}
+// sorteio: cesta "deita" em 3D e endireita ao rolar
+const sph=$('#sorteio .ph');
+const sOn=()=>{const r=sph.getBoundingClientRect(),k=Math.min(1,Math.max(0,1-(r.top+r.height/2-innerHeight/2)/(innerHeight*.7)));sph.style.setProperty('--rx',(1-k)*14+'deg');sph.style.setProperty('--ry',(1-k)*-12+'deg')};
+if(!reduce){addEventListener('scroll',sOn,{passive:true});sOn()}else{sph.style.setProperty('--rx','0deg');sph.style.setProperty('--ry','0deg')}
 // ===== Contagem regressiva =====
 const end=new Date('2026-12-15T23:59:59-03:00'),cd=$('#cd');
 const upd=()=>{let s=Math.max(0,(end-Date.now())/1000|0);const v=[[s/86400|0,'dias'],[s%86400/3600|0,'horas'],[s%3600/60|0,'min'],[s%60,'seg']];
