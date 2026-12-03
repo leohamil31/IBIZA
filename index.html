@@ -152,16 +152,17 @@ a{color:inherit}
 .tabs a.on .lb{max-width:140px;opacity:1;margin-left:8px}
 .tabs a:not(.on):hover{background:var(--rose)}
 .tabs a:not(.on)::after{content:attr(data-tip);position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,-4px);padding:5px 10px;border-radius:8px;background:var(--ink);color:#fff;font-size:12.5px;opacity:0;pointer-events:none;transition:.2s}
+.tabs:has(.mega.open) a::after{opacity:0!important}
 .tabs a:not(.on):hover::after{opacity:1;transform:translate(-50%,0)}
-.mega{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);width:min(640px,94vw);display:grid;grid-template-columns:200px 1fr;gap:6px;padding:10px;border-radius:24px;background:var(--glass);backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 60px -20px rgba(30,10,20,.35);opacity:0;visibility:hidden;transition:.3s}
+.mega{position:absolute;top:calc(100% + 10px);left:50%;transform:translate(-50%,8px);width:min(640px,94vw);display:grid;grid-template-columns:200px 1fr;gap:6px;padding:10px;border-radius:24px;background:rgba(255,255,255,.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.8);box-shadow:0 30px 60px -20px rgba(30,10,20,.35);opacity:0;visibility:hidden;transition:.3s}
 .mega.open{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .mega ul{list-style:none;margin:0;padding:0}
 .mega li button{width:100%;text-align:left;border:0;background:none;color:inherit;font:400 15px Poppins,system-ui,sans-serif;padding:11px 14px;border-radius:14px;cursor:pointer}
-.mega li button.on{background:var(--bg2)}
-.mpanel{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;padding:14px;border-radius:18px;background:var(--bg2)}
+.mega li button.on{background:var(--rose)}.mega li button:hover{background:var(--rose)}
+.mpanel{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center;padding:16px;border-radius:18px;background:var(--bg)}
 .mpanel img{width:110px;height:110px;border-radius:50%;object-fit:cover}
 .mpanel h3{font-size:20px;margin-bottom:4px}.mpanel p{margin:0 0 8px;font-size:14px;color:var(--mute)}
-.mpanel a{font-size:14px;font-weight:500;color:var(--pink)}
+.mpanel a{font-size:14px;font-weight:500;color:var(--pink);text-decoration:none}.mpanel a:hover{text-decoration:underline}
 .bagbtn{flex:none;padding:0 10px 0 20px}
 .cnt{display:grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:999px;background:#fff;color:var(--pink);font-size:13px;font-weight:600}
 .bagbtn.bump{animation:bump .5s cubic-bezier(.3,1.6,.5,1)}@keyframes bump{40%{transform:scale(1.12)}}
@@ -173,7 +174,7 @@ a{color:inherit}
   <a class="logo" href="#topo"><img src="img/logo.png" alt="">IBIZA</a>
   <div class="tabs" id="tabs">
     <a href="#topo" data-tip="Início" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span class="lb">Início</span></a>
-    <a href="#categorias" data-tip="Categorias" id="megaTrigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span class="lb">Categorias</span></a>
+    <a href="#categorias" id="megaTrigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span class="lb">Categorias</span></a>
     <a href="#vitrine" data-tip="Vitrine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5Z"/><path d="M18.5 16v4M16.5 18h4"/></svg><span class="lb">Vitrine</span></a>
     <a href="#comprar" data-tip="Onde comprar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="lb">Onde comprar</span></a>
     <div class="mega" id="mega" role="menu">
@@ -296,7 +297,7 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .hv{position:relative;justify-self:center;width:min(100%,420px,calc((100svh - 200px)*.8))}
 .arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 30px 30px;overflow:hidden;background:var(--rose)}
-.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.arch{background:#fff}.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .hv::before{content:"";position:absolute;inset:0;border:1px solid var(--pink);opacity:.35;border-radius:999px 999px 30px 30px;transform:translate(18px,18px)}
 .hcard{position:absolute;left:-28px;bottom:36px;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 16px;border-radius:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 24px 40px -24px rgba(60,30,40,.45);animation:hfl 4s ease-in-out infinite alternate}
 @keyframes hfl{to{transform:translateY(-8px)}}
@@ -315,8 +316,8 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
     </div>
   </div>
   <div class="hv" data-rv style="--i:2">
-    <div class="arch"><img src="img/vs-bare-vanilla.jpg" alt="Body splash Victoria's Secret Bare Vanilla"></div>
-    <div class="hcard"><div><small>Mais amado</small><b>Bare Vanilla</b><small>R$ 189,90</small></div><button class="btn" data-add="vs-bare-vanilla">Adicionar</button></div>
+    <div class="arch"><img src="https://down-br.img.susercontent.com/file/br-11134207-820l6-mt6xzl8u6yvaf1" alt="Body Splash Champagne Toast Bath & Body Works" onerror="this.onerror=null;this.src='img/vs-bare-vanilla.jpg'"></div>
+    <div class="hcard"><div><small>Mais amado</small><b>Champagne Toast</b><small>R$ 142,50</small></div><button class="btn" data-add="22899134900">Adicionar</button></div>
   </div>
 </header>
 
@@ -361,14 +362,18 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
 .card{position:relative;border-radius:24px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .3s,box-shadow .3s;transform-style:preserve-3d}
 .card:hover{box-shadow:0 34px 50px -30px rgba(60,30,40,.4)}
-.card .ph{position:relative;aspect-ratio:4/5;border-radius:0;box-shadow:none}
+.card .ph{position:relative;aspect-ratio:1/1;border-radius:0;box-shadow:none;background:#fff}
+.card .ph img{object-position:center}.card .ph img.noimg{object-fit:contain;padding:28%;opacity:.5!important}
 .card .body{padding:16px 18px 20px}
 .card .br{font-size:12px;font-weight:500;letter-spacing:.12em;color:var(--mute)}
 .card h3{font-size:19px;font-weight:600;letter-spacing:-.02em;margin:4px 0 4px}
-.card .price{font-size:18px;font-weight:600;margin-bottom:14px;white-space:nowrap}
+.card .price{display:flex;align-items:baseline;gap:8px;font-size:18px;font-weight:600;margin-bottom:14px;white-space:nowrap}.card .price small{font-size:12.5px;font-weight:400;color:var(--mute)}
+.card h3{min-height:2.6em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.3}
+.ftabs button.evt{color:var(--pink);font-weight:500}.ftabs button.evt.on{color:#fff}
 .card .row{display:flex;gap:8px}
 .card .row button,.card .row a{flex:1;justify-content:center;min-height:44px;padding:0 12px;font-size:14px}
 .card.hide{display:none}
+.promo[hidden]{display:none}
 .promo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.4vw,28px);align-items:center;margin:0 0 26px;padding:14px clamp(14px,2vw,22px) 14px 14px;border-radius:24px;background:#fff;border:1px solid var(--line)}
 .promo img{width:clamp(72px,8vw,96px);aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:16px}
 .ptag{display:inline-block;font-size:12.5px;font-weight:500;color:var(--mute);margin-bottom:2px}
@@ -391,17 +396,9 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
       <div data-rv><p class="kicker">Mais procurados</p><h2>A vitrine da <span class="script">Ibiza</span></h2></div>
       <div class="ftabs" id="ftabs"><span class="pill" id="fpill"></span></div>
     </div>
-    <aside class="promo" id="promo" aria-label="Sorteio de Natal" data-rv>
-      <img src="img/sorteio-natal.jpg" alt="Cesta do sorteio de Natal" loading="lazy">
-      <div class="ptx">
-        <span class="ptag">Sorteio de Natal · 15/11 a 15/12</span>
-        <h3>Comprou, concorreu</h3>
-        <p>Toda compra feita até 15/12 concorre automaticamente a uma cesta recheada de cosméticos. Não precisa fazer mais nada.</p>
-      </div>
-      <div class="cd" id="cd" aria-live="off"></div>
-    </aside>
+    <aside class="promo" id="promo" aria-label="Evento" hidden></aside>
     <div class="grid" id="grid"></div>
-    <p class="note" style="margin-top:22px">Preços de exemplo: troque pelos valores reais da loja.</p>
+    <p class="note" style="margin-top:22px">Preços da loja oficial (valor no Pix).</p>
   </div>
 </section>
 
@@ -412,7 +409,7 @@ dialog::backdrop{background:rgba(20,10,15,.45);backdrop-filter:blur(6px)}
 dialog[open]{animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
 @keyframes pop{from{opacity:0;transform:scale(.92) translateY(20px)}}
 .qv{display:grid;grid-template-columns:1fr 1.1fr}
-.qv img{width:100%;height:100%;min-height:320px;object-fit:cover;object-position:top}
+.qimg{background:#fff;display:grid;place-items:center}.qv img{width:100%;height:100%;min-height:320px;max-height:560px;object-fit:contain}
 .qv .in{padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:12px}
 .qv h3{font-size:clamp(26px,3.2vw,34px);letter-spacing:-.03em}
 .qv ul{margin:0;padding-left:18px;color:var(--mute)}
@@ -501,6 +498,7 @@ footer nav a{text-decoration:none;color:var(--mute)}
 </footer>
 <a class="wa" href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener" aria-label="Grupo VIP no WhatsApp"><span data-icon="simple-icons:whatsapp" style="display:grid"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12Z"/></svg></span></a>
 
+<script src="config.js"></script>
 <script>
 {
 // ===== Integração: links das lojas (troque pelos links dos anúncios) =====
@@ -508,23 +506,21 @@ const SHOPEE = 'https://shopee.com.br/ibizabeautycosmeticos';
 const mlSearch = q => 'https://lista.mercadolivre.com.br/' + encodeURIComponent(q.toLowerCase()).replace(/%20/g,'-');
 document.getElementById('mlLink').href = mlSearch('ibiza beauty cosmeticos');
 
-const P = [
-  {id:'vs-bare-vanilla',price:189.9,cat:'vs',brand:"VICTORIA'S SECRET",name:'Bare Vanilla Body Splash',img:'vs-bare-vanilla.jpg',tag:'Mais amado',d:'Baunilha cremosa e aconchegante, para perfumar o corpo o dia todo.',b:['Fragrância irresistível','Sensação de bem-estar','Beleza em cada detalhe']},
-  {id:'bbw-butterfly',price:169.9,cat:'bbw',brand:'BATH & BODY WORKS',name:'Butterfly Body Cream',img:'bbw-butterfly.jpg',tag:'Novidade',d:'Hidratação ultra cremosa com uma fragrância que faz você se sentir única.',b:['Hidrata profundamente','Pele macia e perfumada','Fragrância marcante']},
-  {id:'truss-frizz',price:219.9,cat:'cabelos',brand:'TRUSS PROFESSIONAL',name:'Kit Frizz Zero',img:'truss-frizz.jpg',tag:'Kit',d:'Shampoo e condicionador para cabelo alinhado, sem frizz e com brilho intenso.',b:['Brilho prolongado','Controle do frizz','Fios mais suaves e disciplinados']},
-  {id:'vela-cactus',price:249.9,cat:'casa',brand:'WHITE BARN',name:'Vela Cactus Blossom',img:'vela-cactus.jpg',tag:'Casa',d:'Aroma vibrante e tropical que transforma o ambiente: frescor, leveza e aconchego.',b:['Flor de cacto','Cítricos frescos','Baunilha e coco']},
-  {id:'arvore-natal',price:299.9,cat:'presentes',brand:'IBIZA BEAUTY',name:'Kit Presente de Natal',img:'arvore-natal.jpg',tag:'Natal',d:'Body splashes, perfumes e skincare para montar o presente perfeito.',b:['Opções para todos os estilos','Embalagem de presente Ibiza','Concorre ao sorteio de Natal']},
-  {id:'pov-balanca',price:129.9,cat:'skincare',brand:'SKINCARE',name:'Kit Skincare',img:'pov-balanca.jpg',tag:'Skincare',d:'Hidratantes, séruns e queridinhos coreanos para colocar a pele em primeiro lugar.',b:['Marcas nacionais e importadas','Rotina simples e eficaz','Novidades toda semana']}
-];
-const CATS = [
-  {k:'all',n:'Tudo'},{k:'vs',n:"Victoria's Secret",img:'vs-bare-vanilla.jpg',t:'Body splashes e cremes da Victoria\'s Secret.'},
-  {k:'bbw',n:'Bath & Body Works',img:'bbw-butterfly.jpg',t:'Cremes, splashes e velas da BBW.'},
-  {k:'cabelos',n:'Cabelos',img:'truss-frizz.jpg',t:'Tratamento profissional Truss e mais.'},
-  {k:'skincare',n:'Skincare',img:'hl-skincare.png',t:'Rotina de pele completa.'},
-  {k:'casa',n:'Velas & Casa',img:'vela-cactus.jpg',t:'Velas perfumadas White Barn.'},
-  {k:'presentes',n:'Presentes',img:'arvore-natal.jpg',t:'Kits prontos para presentear.'}
-];
-const BRANDS=["Victoria's Secret",'Bath & Body Works','White Barn','Truss','Rituals','Torriden','Bioderma','Macadamia','Carolina Herrera','Natura'];
+// ===== Catálogo =====
+// Lido do banco (Supabase) quando config.js estiver preenchido; senão usa esta cópia embutida.
+const CFG=window.IBIZA_CONFIG||{};
+const SEED={"produtos":[{"id":"23799450705","nome":"Body Splash In The Stars Diamond Shimmer Mist","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.5,"imagem":"br-11134207-820ln-mnx574vvlzwi4b","tamanho":"145 ml","eventos":["natal"],"selo":"","ordem":0},{"id":"22899134900","nome":"Body Splash Champagne Toast","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.5,"imagem":"br-11134207-820l6-mt6xzl8u6yvaf1","tamanho":"236 ml","eventos":["natal"],"selo":"","ordem":1},{"id":"58254892750","nome":"Espuma de Banho Ritual of Sakura","marca":"RITUALS","categoria":"rituals","preco":161.5,"imagem":"br-11134207-81ztc-mkhzk14mvojlbb","tamanho":"200 ml","eventos":[],"selo":"","ordem":2},{"id":"23399198732","nome":"Gel de Banho Warm Vanilla Sugar","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.5,"imagem":"br-11134207-81z1k-mhqkjqcind3a33","tamanho":"295 ml","eventos":["natal"],"selo":"","ordem":3},{"id":"23099204676","nome":"Espuma de Banho Rosa Indiana e Óleo de Amêndoas Doces","marca":"RITUALS","categoria":"rituals","preco":161.5,"imagem":"br-11134207-820l5-mll0e9lpnkef80","tamanho":"200 ml","eventos":[],"selo":"","ordem":4},{"id":"58204931090","nome":"Espuma de Banho Tulip & Japanese Yuzu","marca":"RITUALS","categoria":"rituals","preco":161.41,"imagem":"br-11134207-81ztc-mkhzk14fckxv01","tamanho":"200 ml","eventos":[],"selo":"","ordem":5},{"id":"58268332643","nome":"PocketBac Pink Peach Blossom – Gel Antibacteriano para as Mãos","marca":"BATH & BODY WORKS","categoria":"maos","preco":49.99,"imagem":"br-11134201-820lq-mt8kqma15qtf8c","tamanho":"29 ml","eventos":[],"selo":"Top 1","ordem":6},{"id":"23295176268","nome":"PocketBac Black Cherry Merlot – Gel Antibacteriano para as Mãos","marca":"BATH & BODY WORKS","categoria":"maos","preco":49.99,"imagem":"br-11134201-820m0-mt8lrno4terne0","tamanho":"29 ml","eventos":["natal"],"selo":"Top 2","ordem":7},{"id":"22295296739","nome":"Creme para as Mãos Black Cherry Merlot com Manteiga de Karité","marca":"BATH & BODY WORKS","categoria":"maos","preco":69.99,"imagem":"br-11134201-820m9-mte7cuejy0w034","tamanho":"29 ml","eventos":["natal"],"selo":"Top 3","ordem":8},{"id":"58265676041","nome":"Espuma de Limpeza Facial White Skin com Escova de Silicone","marca":"SKINCARE","categoria":"skincare","preco":85.5,"imagem":"br-11134207-820lb-mrj5gduu8kjpea","tamanho":"100 ml","eventos":[],"selo":"","ordem":9},{"id":"58268340880","nome":"Gingham Fresh Body Wash – Sabonete Líquido Corporal","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.41,"imagem":"br-11134201-820lu-mt8lygvmyv43be","tamanho":"295 ml","eventos":[],"selo":"","ordem":10},{"id":"23599340460","nome":"Creme Hidratante Butterfly","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.41,"imagem":"br-11134207-820ln-mv6bq592jw8y5e","tamanho":"226 g","eventos":["natal"],"selo":"","ordem":11},{"id":"58265628380","nome":"Hidratante Corporal Costa Rica – Abacaxi e Flores","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.5,"imagem":"br-11134207-820m0-mrizlly2aex03a","tamanho":"236 ml","eventos":[],"selo":"","ordem":12},{"id":"58210143224","nome":"Creme Hidratante Mediterranean Mirage","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.5,"imagem":"br-11134207-820ln-mnvlghgtiww430","tamanho":"226 g","eventos":[],"selo":"","ordem":13},{"id":"58208444742","nome":"Body Splash Twisted Peppermint","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.5,"imagem":"br-11134207-820m7-mmt4az71ecjk8a","tamanho":"145 ml","eventos":["natal"],"selo":"","ordem":14},{"id":"58268325486","nome":"CER-100 Collagen Ceramide Coating Protein Treatment","marca":"ELIZAVECCA","categoria":"cabelos","preco":161.41,"imagem":"br-11134201-820m0-mt8h78mf356p95","tamanho":"100 ml","eventos":[],"selo":"","ordem":15},{"id":"58268417021","nome":"147 Barrier Cream – Hidratante Reparador da Barreira da Pele","marca":"DR. ALTHEA","categoria":"skincare","preco":171.0,"imagem":"br-11134201-820lq-mt9ujgpq89he4e","tamanho":"50 ml","eventos":[],"selo":"","ordem":16},{"id":"58268334138","nome":"Gingham Fresh Body Cream – Hidratante Corporal","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.5,"imagem":"br-11134201-820m3-mt8m4hrtu29uf2","tamanho":"226 g","eventos":[],"selo":"","ordem":17},{"id":"58265648225","nome":"Máscara Capilar Premium Repair Mask","marca":"TSUBAKI","categoria":"cabelos","preco":189.91,"imagem":"br-11134207-820l8-mrj5gdupk16s2b","tamanho":"180 g","eventos":[],"selo":"","ordem":18},{"id":"58265644720","nome":"Máscara Capilar Premium EX Repair Mask","marca":"TSUBAKI","categoria":"cabelos","preco":189.91,"imagem":"br-11134207-820le-mrizlly2n21056","tamanho":"180 g","eventos":[],"selo":"","ordem":19},{"id":"58260290563","nome":"Shampoo Oriental Premium Red Camellia Oil EX","marca":"KERASYS","categoria":"cabelos","preco":170.91,"imagem":"br-11134207-820lz-mnyn3qqpwoao35","tamanho":"600 ml","eventos":[],"selo":"","ordem":20},{"id":"58259988230","nome":"Premium Touch Hair Oil","marca":"FINO","categoria":"cabelos","preco":171.0,"imagem":"br-11134207-820mf-mnr7o6z3y6f533","tamanho":"70 ml","eventos":[],"selo":"","ordem":21},{"id":"58222334844","nome":"Sabonete Corporal Gingham Fresh","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.5,"imagem":"br-11134201-820m9-mv6cmfm2v75u75","tamanho":"295 ml","eventos":[],"selo":"","ordem":22},{"id":"58218658736","nome":"True Blue Spa Foot Cream – Hidratante para os Pés","marca":"BATH & BODY WORKS","categoria":"maos","preco":171.0,"imagem":"br-11134201-820m4-mte7vsm5d14ye4","tamanho":"226 g","eventos":[],"selo":"","ordem":23},{"id":"58218233179","nome":"Espuma de Limpeza Facial Zero Pore SA Clear Capsule","marca":"SKINCARE","categoria":"skincare","preco":180.5,"imagem":"br-11134207-820lj-mt6xzl8udzpi6e","tamanho":"120 g","eventos":[],"selo":"","ordem":24},{"id":"23799668309","nome":"CER-100 Hair Muscle Essence Oil","marca":"ELIZAVECCA","categoria":"cabelos","preco":218.41,"imagem":"br-11134201-820m5-mt8jaotrohz740","tamanho":"100 ml","eventos":[],"selo":"","ordem":25},{"id":"22594647378","nome":"Body Splash Gingham","marca":"BATH & BODY WORKS","categoria":"bbw","preco":142.5,"imagem":"br-11134201-820m9-muxs6q7m3lz6d5","tamanho":"236 ml","eventos":["natal"],"selo":"","ordem":26},{"id":"22299484739","nome":"Condicionador Red Camellia Oil EX","marca":"KERASYS","categoria":"cabelos","preco":170.91,"imagem":"br-11134207-820l7-moef0dv67tom90","tamanho":"600 ml","eventos":[],"selo":"","ordem":27}],"categorias":[{"slug":"bbw","nome":"Bath & Body Works","imagem":"bbw-butterfly.jpg","descricao":"Body splashes, cremes e sabonetes perfumados.","ordem":1},{"slug":"rituals","nome":"Rituals","imagem":"br-11134207-81ztc-mkhzk14mvojlbb","descricao":"Espumas de banho para um ritual de autocuidado.","ordem":2},{"slug":"cabelos","nome":"Cabelos","imagem":"truss-frizz.jpg","descricao":"Tsubaki, Kerasys, Fino e Elizavecca.","ordem":3},{"slug":"skincare","nome":"Skincare","imagem":"hl-skincare.png","descricao":"Limpeza e hidratação para a pele.","ordem":4},{"slug":"maos","nome":"Mãos & Pés","imagem":"br-11134201-820lq-mt8kqma15qtf8c","descricao":"PocketBac, cremes para mãos e pés.","ordem":5}],"eventos":[{"slug":"natal","nome":"Natal","titulo":"Sorteio de Natal · 15/11 a 15/12","texto":"Toda compra feita até 15/12 concorre automaticamente a uma cesta recheada de cosméticos. Não precisa fazer mais nada.","inicio":"2026-11-15T00:00:00-03:00","fim":"2026-12-15T23:59:59-03:00","ativo":true,"ordem":1}]};
+let P=[],CATS=[],EV=[];
+const IMG=(x,w)=>!x?'img/logo.png':/^https?:/.test(x)?x:/^br-/.test(x)?`https://down-br.img.susercontent.com/file/${x}${w?`@resize_w${w}_nl.webp`:''}`:'img/'+x;
+const SRCSET=x=>/^br-/.test(x||'')?`${IMG(x,320)} 320w, ${IMG(x,640)} 640w, ${IMG(x)} 1000w`:'';
+function loadData(d){
+  CATS=[{k:'all',n:'Tudo'},...d.categorias.slice().sort((a,b)=>a.ordem-b.ordem).map(c=>({k:c.slug,n:c.nome,img:c.imagem,t:c.descricao||''}))];
+  P=d.produtos.filter(p=>p.ativo!==false).sort((a,b)=>a.ordem-b.ordem).map(p=>({id:String(p.id),name:p.nome,brand:p.marca||'',cat:p.categoria||'',price:+p.preco,img:p.imagem,size:p.tamanho||'',tag:p.selo||'',d:p.descricao||'',ev:p.eventos||[]}));
+  const now=Date.now();
+  EV=d.eventos.filter(e=>e.ativo&&(!e.inicio||Date.parse(e.inicio)<=now)&&(!e.fim||Date.parse(e.fim)>now)).sort((a,b)=>a.ordem-b.ordem);
+}
+loadData(SEED);
+const BRANDS=['Bath & Body Works','Rituals','Tsubaki','Kerasys','Elizavecca','Dr. Althea','Fino','True Blue Spa','PocketBac'];
 const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -596,11 +592,9 @@ addEventListener('resize',()=>{moveBub();slide($('#fpill'),$('#ftabs button.on')
 
 // ===== Mega menu com "triângulo invisível" =====
 const mega=$('#mega'),mt=$('#megaTrigger'),ml=$('#megaList'),mp=$('#megaPanel');let hideT,last={x:0,y:0},pend;
-const mcats=CATS.filter(c=>c.img);
-ml.innerHTML=mcats.map((c,i)=>`<li><button role="menuitem" data-k="${c.k}" class="${i?'':'on'}">${esc(c.n)}</button></li>`).join('');
+let mcats=[];
 const showCat=k=>{const c=mcats.find(c=>c.k===k);ml.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));
-  mp.innerHTML=`<img src="img/${c.img}" alt=""><div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p><a href="#vitrine" data-go="${c.k}">Ver produtos →</a></div>`};
-showCat(mcats[0].k);
+  mp.innerHTML=`<img src="${IMG(c.img,320)}" alt=""><div><h3>${esc(c.n)}</h3><p>${esc(c.t)}</p><a href="#vitrine" data-go="${c.k}">Ver produtos →</a></div>`};
 const open=()=>{clearTimeout(hideT);mega.classList.add('open')},close=()=>{hideT=setTimeout(()=>mega.classList.remove('open'),220)};
 mt.addEventListener('mouseenter',open);mt.addEventListener('mouseleave',close);mega.addEventListener('mouseenter',open);mega.addEventListener('mouseleave',close);
 const sign=(a,b,c)=>(a.x-c.x)*(b.y-c.y)-(b.x-c.x)*(a.y-c.y);
@@ -611,34 +605,55 @@ ml.addEventListener('mousemove',e=>{const cur={x:e.clientX,y:e.clientY},r=mp.get
   if(heading)pend=setTimeout(()=>showCat(b.dataset.k),260);else showCat(b.dataset.k)});
 mega.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){filter(g.dataset.go);mega.classList.remove('open')}});
 
-// ===== Categorias =====
-$('#cats').innerHTML=CATS.filter(c=>c.img).map(c=>`<button class="cat" data-k="${c.k}"><span class="ring"><img src="img/${c.img}" alt="" loading="lazy"></span>${esc(c.n)}</button>`).join('');
+// ===== Categorias + vitrine (redesenhadas quando o banco responde) =====
+const ft=$('#ftabs');
+function card(p,i){const ss=SRCSET(p.img);
+  return `<article class="card" data-cat="${esc(p.cat)}" data-ev="${esc(p.ev.join(' '))}" data-rv style="--i:${i%4}">
+  <div class="ph">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}<img data-px src="${IMG(p.img,640)}"${ss?` srcset="${ss}" sizes="(max-width:600px) 50vw, 300px"`:''} alt="${esc(p.name)}" loading="lazy" decoding="async" width="640" height="640" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='img/logo.png';this.classList.add('noimg')"></div>
+  <div class="body"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><div class="price">${brl(p.price)}${p.size?`<small>${esc(p.size)}</small>`:''}</div>
+  <div class="row"><button class="btn ghost" data-qv="${esc(p.id)}">Detalhes</button><button class="btn" data-add="${esc(p.id)}">Adicionar</button></div></div></article>`}
+function renderCatalog(){
+  mcats=CATS.filter(c=>c.img);
+  ml.innerHTML=mcats.map((c,i)=>`<li><button role="menuitem" data-k="${esc(c.k)}" class="${i?'':'on'}">${esc(c.n)}</button></li>`).join('');
+  if(mcats[0])showCat(mcats[0].k);
+  $('#cats').innerHTML=mcats.map(c=>`<button class="cat" data-k="${esc(c.k)}"><span class="ring"><img src="${IMG(c.img,320)}" alt="" loading="lazy"></span>${esc(c.n)}</button>`).join('');
+  const tabs=[...EV.map(e=>({k:'ev:'+e.slug,n:e.nome,ev:1})),...CATS];
+  ft.innerHTML='<span class="pill" id="fpill"></span>'+[{k:'all',n:'Tudo'},...tabs.filter(t=>t.k!=='all')].map((c,i)=>`<button data-k="${esc(c.k)}" class="${i?'':'on'}${c.ev?' evt':''}">${esc(c.n)}</button>`).join('');
+  $('#grid').innerHTML=P.length?P.map(card).join(''):'<p class="note">Nenhum produto cadastrado ainda.</p>';
+  renderPromo();
+  requestAnimationFrame(()=>slide($('#fpill'),ft.querySelector('button.on')));
+}
+function filter(k){ft.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));slide($('#fpill'),ft.querySelector('button.on'));
+  document.querySelectorAll('.card').forEach(c=>{const ok=k==='all'||(k.startsWith('ev:')?c.dataset.ev.split(' ').includes(k.slice(3)):c.dataset.cat===k);c.classList.toggle('hide',!ok);if(ok)c.classList.add('in')})}
 $('#cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(b){filter(b.dataset.k);$('#vitrine').scrollIntoView()}});
-
-// ===== Vitrine =====
-$('#grid').innerHTML=P.map((p,i)=>`<article class="card" data-cat="${p.cat}" data-rv style="--i:${i%4}">
-  <div class="ph"><span class="tag">${esc(p.tag)}</span><img data-px src="img/${p.img}" alt="${esc(p.name)}" loading="lazy" width="350" height="440"></div>
-  <div class="body"><div class="br">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><div class="price">${brl(p.price)}</div>
-  <div class="row"><button class="btn ghost" data-qv="${p.id}">Detalhes</button><button class="btn" data-add="${p.id}">Adicionar</button></div></div></article>`).join('');
-const ft=$('#ftabs'),fp=$('#fpill');
-ft.insertAdjacentHTML('beforeend',CATS.map((c,i)=>`<button data-k="${c.k}" class="${i?'':'on'}">${esc(c.k==='vs'?'VS':c.k==='bbw'?'BBW':c.n)}</button>`).join(''));
-function filter(k){ft.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));slide(fp,ft.querySelector('button.on'));
-  document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',k!=='all'&&c.dataset.cat!==k))}
 ft.addEventListener('click',e=>{const b=e.target.closest('button');b&&filter(b.dataset.k)});
-requestAnimationFrame(()=>slide(fp,ft.querySelector('button.on')));
-
+// card informativo do evento ativo (some sozinho quando acaba)
+let promoEnd=0;
+function renderPromo(){const e=EV.find(e=>e.texto),box=$('#promo');if(!e){box.hidden=true;promoEnd=0;return}
+  box.hidden=false;promoEnd=e.fim?Date.parse(e.fim):0;
+  box.innerHTML=`<img src="img/sorteio-natal.jpg" alt="" loading="lazy"><div class="ptx"><span class="ptag">${esc(e.titulo||e.nome)}</span><h3>${esc(e.nome)}</h3><p>${esc(e.texto)}</p></div><div class="cd" id="cd"></div>`;tickPromo()}
+function tickPromo(){if(!promoEnd)return;const cd=$('#cd');if(!cd)return;let s=Math.max(0,(promoEnd-Date.now())/1000|0);
+  if(!s){$('#promo').hidden=true;return}
+  cd.innerHTML=[[s/86400|0,'dias'],[s%86400/3600|0,'horas'],[s%3600/60|0,'min'],[s%60,'seg']].map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('')}
+setInterval(tickPromo,1000);
+renderCatalog();
+// banco de dados
+async function fromDB(){if(!CFG.url||!CFG.key)return;
+  const h={apikey:CFG.key,Authorization:'Bearer '+CFG.key},g=t=>fetch(`${CFG.url}/rest/v1/${t}`,{headers:h}).then(r=>{if(!r.ok)throw r.status;return r.json()});
+  try{const [produtos,categorias,eventos]=await Promise.all([g('produtos?select=*&ativo=eq.true&order=ordem'),g('categorias?select=*&order=ordem'),g('eventos?select=*&order=ordem')]);
+    loadData({produtos,categorias,eventos});renderCatalog();document.querySelectorAll('#grid [data-rv]').forEach(el=>el.classList.add('in'));revealAll()}catch(e){console.warn('Catálogo do banco indisponível, usando cópia embutida',e)}}
 
 // ===== Modal =====
 const dlg=$('#qv');
-$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-qv]');if(!b)return;const p=P.find(p=>p.id===b.dataset.qv);
-  dlg.innerHTML=`<div class="qv"><img src="img/${p.img}" alt="${esc(p.name)}"><div class="in"><div class="br note">${esc(p.brand)}</div><h3>${esc(p.name)}</h3><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-qv]');if(!b)return;const p=P.find(p=>p.id===b.dataset.qv);if(!p)return;
+  dlg.innerHTML=`<div class="qv"><div class="qimg"><img src="${IMG(p.img)}" alt="${esc(p.name)}"></div><div class="in"><div class="br note">${esc(p.brand)}</div><h3>${esc(p.name)}</h3>${p.size?`<p class="note">${esc(p.size)}</p>`:''}${p.d?`<p>${esc(p.d)}</p>`:''}
   <div style="font-size:26px;font-weight:600">${brl(p.price)}</div><div class="acts"><button class="btn ghost" data-add="${p.id}">Adicionar à sacola</button><button class="btn" data-buy="${p.id}">Comprar agora</button></div></div></div>
   <button class="iconbtn qclose" aria-label="Fechar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
   dlg.showModal()});
 dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.closest('.qclose'))dlg.close()});
 // ===== Sacola + Checkout =====
 // Depois de publicar a função de pagamento (Supabase + Mercado Pago), cole a URL dela aqui:
-const CHECKOUT_URL = ''; // ex.: 'https://SEU-PROJETO.supabase.co/functions/v1/checkout'
+const CHECKOUT_URL = (window.IBIZA_CONFIG||{}).checkout || ''; // ex.: 'https://SEU-PROJETO.supabase.co/functions/v1/checkout'
 let cart = {};
 try { cart = JSON.parse(localStorage.getItem('ibiza-cart') || '{}') || {}; } catch (e) { cart = {}; }
 const save = () => { try { localStorage.setItem('ibiza-cart', JSON.stringify(cart)); } catch (e) {} };
@@ -650,7 +665,7 @@ function renderCart() {
   const n = lines().reduce((t, l) => t + l.q, 0);
   $('#cnt').textContent = n;
   const L = lines();
-  $('#vItems').innerHTML = L.length ? L.map(({ p, q }) => `<div class="it"><img src="img/${p.img}" alt=""><div><b>${esc(p.name)}</b><small>${esc(p.brand)}</small><br><span class="qty"><button data-dec="${p.id}" aria-label="Diminuir">−</button><span>${q}</span><button data-inc="${p.id}" aria-label="Aumentar">+</button></span></div><span class="pr">${brl(p.price * q)}</span></div>`).join('')
+  $('#vItems').innerHTML = L.length ? L.map(({ p, q }) => `<div class="it"><img src="${IMG(p.img,320)}" alt=""><div><b>${esc(p.name)}</b><small>${esc(p.brand)}</small><br><span class="qty"><button data-dec="${p.id}" aria-label="Diminuir">−</button><span>${q}</span><button data-inc="${p.id}" aria-label="Aumentar">+</button></span></div><span class="pr">${brl(p.price * q)}</span></div>`).join('')
     : `<div class="empty"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><p>Sua sacola está vazia.</p><a class="btn ghost" href="#vitrine" data-close>Ver a vitrine</a></div>`;
   $('#sSub').textContent = brl(total()); $('#sTot').textContent = brl(total());
   if (step === 0) $('#cnext').disabled = !L.length;
@@ -721,20 +736,17 @@ renderCart();
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('[data-rv]').forEach(el=>reduce?el.classList.add('in'):rio.observe(el));
 if(!reduce&&matchMedia('(hover:hover)').matches){
-  // cards: inclinação leve + brilho
-  document.querySelectorAll('.card').forEach(c=>{
-    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
-      c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
-      c.style.transition='box-shadow .4s';c.style.transform=`perspective(1000px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg) translateY(-6px)`});
-    c.addEventListener('mouseleave',()=>{c.style.transition='transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s';c.style.transform=''})});
+  // cards: inclinação leve + brilho (delegado, funciona após recarregar o catálogo)
+  let tc=null;const gr=$('#grid');
+  gr.addEventListener('mousemove',e=>{const c=e.target.closest('.card');if(tc&&tc!==c){tc.style.transition='transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s';tc.style.transform=''}tc=c;if(!c)return;
+    const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transition='box-shadow .4s';
+    c.style.transform=`perspective(1000px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg) translateY(-6px)`});
+  gr.addEventListener('mouseleave',()=>{if(tc){tc.style.transition='transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s';tc.style.transform='';tc=null}});
 
 }
 
-// ===== Contagem regressiva =====
-const end=new Date('2026-12-15T23:59:59-03:00'),cd=$('#cd');
-const upd=()=>{let s=Math.max(0,(end-Date.now())/1000|0);const v=[[s/86400|0,'dias'],[s%86400/3600|0,'horas'],[s%3600/60|0,'min'],[s%60,'seg']];
-  if(!s){$('#promo').hidden=true;return}cd.innerHTML=v.map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};
-upd();setInterval(upd,1000);
+fromDB();
 }
 </script>
 <script type="module">

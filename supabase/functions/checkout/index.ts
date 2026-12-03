@@ -10,16 +10,18 @@
 //
 // Publicar:  supabase functions deploy checkout --no-verify-jwt
 
-// Preços ficam AQUI no servidor (nunca confie no preço que vem do navegador).
-// Mantenha igual à lista de produtos do site.
-const PRODUTOS: Record<string, { nome: string; preco: number }> = {
-  "vs-bare-vanilla": { nome: "Victoria's Secret Bare Vanilla Body Splash", preco: 189.9 },
-  "bbw-butterfly": { nome: "Bath & Body Works Butterfly Body Cream", preco: 169.9 },
-  "truss-frizz": { nome: "Truss Kit Frizz Zero", preco: 219.9 },
-  "vela-cactus": { nome: "White Barn Vela Cactus Blossom", preco: 249.9 },
-  "arvore-natal": { nome: "Kit Presente de Natal", preco: 299.9 },
-  "pov-balanca": { nome: "Kit Skincare", preco: 129.9 },
-};
+// Preços vêm da tabela public.produtos (nunca do navegador).
+// SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY já existem nas Edge Functions.
+async function precos(ids: string[]) {
+  const url = Deno.env.get("SUPABASE_URL")!, key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+  const lista = ids.map((i) => `"${i.replace(/"/g, "")}"`).join(",");
+  const r = await fetch(`${url}/rest/v1/produtos?select=id,nome,marca,preco,ativo&id=in.(${encodeURIComponent(lista)})`, {
+    headers: { apikey: key, Authorization: `Bearer ${key}` },
+  });
+  if (!r.ok) throw new Error("catalogo");
+  const rows: { id: string; nome: string; marca: string; preco: number; ativo: boolean }[] = await r.json();
+  return Object.fromEntries(rows.filter((x) => x.ativo).map((x) => [x.id, x]));
+}
 
 // Pix no Mercado Pago = "bank_transfer"; boleto = "ticket".
 const EXCLUIR: Record<string, string[]> = {
@@ -40,17 +42,16 @@ Deno.serve(async (req) => {
   if (!token) return erro("Pagamento ainda não configurado.", 500);
 
   const q = new URL(req.url).searchParams;
-  const itens = (q.get("itens") ?? "")
-    .split(",")
-    .map((s) => s.split(":"))
-    .filter(([id, n]) => PRODUTOS[id] && Number(n) > 0)
-    .map(([id, n]) => ({
-      id,
-      title: PRODUTOS[id].nome,
-      quantity: Math.min(20, Math.floor(Number(n))),
-      unit_price: PRODUTOS[id].preco,
-      currency_id: "BRL",
-    }));
+  const pedidos = (q.get("itens") ?? "").split(",").map((s) => s.split(":")).filter(([id, n]) => id && Number(n) > 0).slice(0, 50);
+  let cat: Record<string, { nome: string; marca: string; preco: number }>;
+  try { cat = await precos(pedidos.map(([id]) => id)); } catch { return erro("Catálogo indisponível. Tente novamente.", 502); }
+  const itens = pedidos.filter(([id]) => cat[id]).map(([id, n]) => ({
+    id,
+    title: [cat[id].marca, cat[id].nome].filter(Boolean).join(" "),
+    quantity: Math.min(20, Math.floor(Number(n))),
+    unit_price: Number(cat[id].preco),
+    currency_id: "BRL",
+  }));
   if (!itens.length) return erro("Sua sacola está vazia.");
 
   const fone = (q.get("fone") ?? "").replace(/\D/g, "");
