@@ -148,7 +148,7 @@ body.dopen .scrim{opacity:1;visibility:visible}body.dopen .drawer{transform:none
 </section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js?v=3"></script>
+<script src="config.js?v=4"></script>
 <script>
 {
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -156,7 +156,7 @@ const brl=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const IMG=(x,w)=>!x?'img/logo.png':/^https?:/.test(x)?x:/^br-/.test(x)?`https://down-br.img.susercontent.com/file/${x}${w?`@resize_w${w}_nl.webp`:''}`:'img/'+x;
 const slug=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const toast=(m,err)=>{const t=$('#toast');t.textContent=m;t.classList.toggle('err',!!err);t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
-const CFG=window.IBIZA_CONFIG||{};
+const CFG=(()=>{const c=window.IBIZA_CONFIG||{};return c.url&&c.key?c:{url:'https://aydvmchyefsieezcijjr.supabase.co',key:'sb_publishable_msFfp5c19I-o-eaCW4zY1Q_r8Ty_IYv',checkout:''}})();
 if(!CFG.url||!CFG.key||!window.supabase){$('#setup').hidden=false}else{
 const sb=window.supabase.createClient(CFG.url,CFG.key);
 let D={produtos:[],eventos:[],categorias:[]};
