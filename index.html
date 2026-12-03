@@ -209,7 +209,8 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
 .bw{position:relative;z-index:1;justify-self:center;width:min(100%,400px)}
 #bottle{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 90%;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
 #pump{transition:transform .14s ease-in}
-#bottle.press #pump{transform:translateY(9px)}
+#bottle.press #pump{transform:translateY(10px)}
+#bottle{filter:drop-shadow(0 30px 40px rgba(120,60,80,.12))}
 #bottle.press{transform:rotate(-2deg)}
 .hint{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:12.5px;color:var(--mute);transition:opacity .4s}
 .hint i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:hint 1.8s ease-in-out infinite}
@@ -230,32 +231,78 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
       <div class="notes" id="notes"><span>Baunilha</span><span>Flor de cacto</span><span>Âmbar</span><span>Almíscar</span></div>
     </div>
     <div class="bw">
-      <svg id="bottle" viewBox="0 0 300 500" role="img" aria-label="Frasco de perfume Ibiza Beauty">
+      <svg id="bottle" viewBox="0 0 300 530" role="img" aria-label="Frasco de perfume Ibiza Beauty">
         <defs>
-          <linearGradient id="gGold" x1="0" x2="1"><stop offset="0" stop-color="#b8976a"/><stop offset=".35" stop-color="#ead8b8"/><stop offset=".6" stop-color="#c8a97e"/><stop offset="1" stop-color="#9c7c52"/></linearGradient>
-          <linearGradient id="gGlass" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".5" stop-color="#fbf5f6" stop-opacity=".55"/><stop offset="1" stop-color="#f1dde4" stop-opacity=".9"/></linearGradient>
-          <linearGradient id="gLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d3dc"/><stop offset="1" stop-color="#e2a9ba"/></linearGradient>
-          <linearGradient id="gShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          <radialGradient id="gSh"><stop offset="0" stop-color="#6b4452" stop-opacity=".28"/><stop offset="1" stop-color="#6b4452" stop-opacity="0"/></radialGradient>
+          <linearGradient id="gMetal" x1="0" x2="1"><stop offset="0" stop-color="#8f7350"/><stop offset=".12" stop-color="#c9ab7f"/><stop offset=".28" stop-color="#f6ead3"/><stop offset=".4" stop-color="#d6bb8f"/><stop offset=".62" stop-color="#a98a5f"/><stop offset=".8" stop-color="#e3cfa9"/><stop offset="1" stop-color="#7c6243"/></linearGradient>
+          <linearGradient id="gMetalTop" x1="0" x2="1"><stop offset="0" stop-color="#b39468"/><stop offset=".45" stop-color="#fbf3e2"/><stop offset="1" stop-color="#a88a60"/></linearGradient>
+          <linearGradient id="gEdge" x1="0" x2="1"><stop offset="0" stop-color="#b98fa0" stop-opacity=".55"/><stop offset=".05" stop-color="#fff" stop-opacity=".35"/><stop offset=".12" stop-color="#fff" stop-opacity=".06"/><stop offset=".88" stop-color="#fff" stop-opacity=".06"/><stop offset=".95" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#a77d8e" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="gLiqH" x1="0" x2="1"><stop offset="0" stop-color="#cf8aa1"/><stop offset=".18" stop-color="#ecbccb"/><stop offset=".45" stop-color="#f7dbe3"/><stop offset=".7" stop-color="#efc6d2"/><stop offset="1" stop-color="#c47b93"/></linearGradient>
+          <linearGradient id="gLiqV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#8e4a62" stop-opacity=".28"/></linearGradient>
+          <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b3c3" stop-opacity=".75"/><stop offset=".5" stop-color="#f6e3e9" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
+          <radialGradient id="gCaus" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e59ab3" stop-opacity=".55"/><stop offset="1" stop-color="#e59ab3" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4a2a36" stop-opacity=".35"/><stop offset="1" stop-color="#4a2a36" stop-opacity="0"/></radialGradient>
+          <filter id="fB1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+          <filter id="fB4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="fB10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+          <clipPath id="cBody"><rect x="38" y="138" width="224" height="356" rx="28"/></clipPath>
+          <clipPath id="cCav"><rect x="54" y="156" width="192" height="290" rx="16"/></clipPath>
         </defs>
-        <ellipse cx="150" cy="478" rx="120" ry="14" fill="url(#gSh)"/>
+        <!-- sombra e cáustica rosada no chão -->
+        <ellipse cx="150" cy="500" rx="130" ry="13" fill="url(#gSh)"/>
+        <ellipse cx="168" cy="506" rx="100" ry="16" fill="url(#gCaus)" filter="url(#fB4)"/>
+        <!-- válvula / atuador -->
         <g id="pump">
-          <rect x="122" y="22" width="56" height="44" rx="9" fill="url(#gGold)"/>
-          <rect x="122" y="30" width="56" height="2" fill="#fff" opacity=".45"/>
-          <circle id="nz" cx="122" cy="44" r="3.2" fill="#7d6241"/>
+          <rect x="124" y="36" width="52" height="58" rx="7" fill="url(#gMetal)"/>
+          <ellipse cx="150" cy="37" rx="26" ry="5.5" fill="url(#gMetalTop)"/>
+          <ellipse cx="150" cy="36.5" rx="18" ry="2.6" fill="#fff" opacity=".45"/>
+          <path d="M124 50h52M124 84h52" stroke="#5e4a31" stroke-opacity=".22"/>
+          <rect x="133" y="40" width="5" height="52" rx="2.5" fill="#fff" opacity=".55" filter="url(#fB1)"/>
+          <ellipse id="nz" cx="124.6" cy="62" rx="2.4" ry="3.4" fill="#3d2e1d"/>
+          <ellipse cx="124" cy="60.5" rx=".9" ry="1.2" fill="#fff" opacity=".6"/>
         </g>
-        <rect x="140" y="64" width="20" height="16" fill="#c8a97e"/>
-        <rect x="108" y="78" width="84" height="40" rx="6" fill="url(#gGold)"/>
-        <path d="M108 92h84M108 104h84" stroke="#fff" stroke-opacity=".35"/>
-        <rect x="34" y="116" width="232" height="356" rx="40" fill="url(#gGlass)" stroke="#e7d3da" stroke-width="1.5"/>
-        <rect x="50" y="196" width="200" height="262" rx="28" fill="url(#gLiq)" opacity=".7"/>
-        <rect x="50" y="196" width="200" height="10" rx="5" fill="#fff" opacity=".35"/>
-        <rect x="56" y="132" width="16" height="316" rx="8" fill="url(#gShine)" opacity=".8"/>
-        <rect x="240" y="150" width="6" height="250" rx="3" fill="#fff" opacity=".5"/>
-        <rect x="80" y="262" width="140" height="92" rx="4" fill="#fff" opacity=".88"/>
-        <text x="150" y="306" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="28" letter-spacing="9" fill="#2a2427">IBIZA</text>
-        <text x="150" y="330" text-anchor="middle" font-family="Poppins,sans-serif" font-size="9" letter-spacing="4.5" fill="#8a7e83">EAU DE PARFUM</text>
-        <path d="M118 340h64" stroke="#c8a97e"/>
+        <!-- gargalo metálico com frisos -->
+        <rect x="112" y="94" width="76" height="46" rx="5" fill="url(#gMetal)"/>
+        <g stroke="#4f3d27" stroke-opacity=".18">
+          <path d="M112 99h76M112 103h76M112 107h76M112 111h76M112 115h76M112 119h76M112 123h76M112 127h76M112 131h76M112 135h76"/>
+        </g>
+        <rect x="120" y="96" width="6" height="42" fill="#fff" opacity=".5" filter="url(#fB1)"/>
+        <ellipse cx="150" cy="140" rx="38" ry="3.5" fill="#6d5639" opacity=".35"/>
+        <!-- corpo de vidro -->
+        <rect x="38" y="138" width="224" height="356" rx="28" fill="#f8eef2" opacity=".55"/>
+        <g clip-path="url(#cBody)">
+          <!-- líquido -->
+          <g clip-path="url(#cCav)">
+            <rect x="54" y="214" width="192" height="240" fill="url(#gLiqH)"/>
+            <rect x="54" y="214" width="192" height="240" fill="url(#gLiqV)"/>
+            <ellipse cx="150" cy="214" rx="98" ry="5" fill="#fbe8ee"/>
+            <path d="M54 214q96 9 192 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
+            <rect x="54" y="160" width="192" height="54" fill="#fff" opacity=".18"/>
+          </g>
+          <!-- tubo interno -->
+          <path d="M150 140V436q0 6 7 6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.6"/>
+          <path d="M150 214V436q0 6 7 6" fill="none" stroke="#9c5a72" stroke-opacity=".25" stroke-width="1"/>
+          <!-- base de vidro grosso refratando o líquido -->
+          <rect x="38" y="446" width="224" height="48" fill="url(#gBase)"/>
+          <rect x="62" y="452" width="176" height="16" rx="6" fill="#d996ab" opacity=".45" filter="url(#fB4)"/>
+          <path d="M54 446h192" stroke="#fff" stroke-opacity=".8"/>
+          <!-- parede interna -->
+          <rect x="54" y="156" width="192" height="290" rx="16" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+          <!-- espessura das laterais -->
+          <rect x="38" y="138" width="224" height="356" fill="url(#gEdge)"/>
+          <!-- reflexos -->
+          <rect x="44" y="150" width="9" height="330" rx="4.5" fill="#fff" opacity=".85" filter="url(#fB1)"/>
+          <rect x="62" y="168" width="4" height="260" rx="2" fill="#fff" opacity=".5"/>
+          <rect x="226" y="160" width="22" height="300" rx="11" fill="#fff" opacity=".28" filter="url(#fB4)"/>
+          <path d="M70 146q80-10 160 0" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" filter="url(#fB1)" fill="none"/>
+          <ellipse cx="190" cy="480" rx="50" ry="6" fill="#fff" opacity=".7" filter="url(#fB4)"/>
+          <!-- gravação -->
+          <text x="151" y="317" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="30" letter-spacing="11" fill="#7b4459" opacity=".22">IBIZA</text>
+          <text x="150" y="316" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="30" letter-spacing="11" fill="#fff" opacity=".95">IBIZA</text>
+          <text x="150" y="340" text-anchor="middle" font-family="Poppins,sans-serif" font-size="9.5" letter-spacing="5" fill="#fff" opacity=".9">EAU DE PARFUM</text>
+        </g>
+        <rect x="38" y="138" width="224" height="356" rx="28" fill="none" stroke="#c9a3b1" stroke-opacity=".7" stroke-width="1.2"/>
+        <rect x="40" y="140" width="220" height="352" rx="26" fill="none" stroke="#fff" stroke-opacity=".7"/>
+        <circle cx="58" cy="152" r="2.2" fill="#fff"/><circle cx="246" cy="478" r="1.6" fill="#fff" opacity=".9"/>
       </svg>
     </div>
     <div class="hint" id="hint"><span>Role para borrifar</span><i></i></div>
@@ -600,33 +647,41 @@ const ro = new ResizeObserver(sizeCv); ro.observe(cv);
 // sprite de névoa suave
 const sp = document.createElement('canvas'); sp.width = sp.height = 64;
 { const g = sp.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  rg.addColorStop(0, 'rgba(214,150,172,.55)'); rg.addColorStop(.45, 'rgba(232,190,204,.25)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  rg.addColorStop(0, 'rgba(210,146,170,.42)'); rg.addColorStop(.4, 'rgba(230,186,202,.2)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
   g.fillStyle = rg; g.fillRect(0, 0, 64, 64); }
 function emit(n) {
   const c = cv.getBoundingClientRect(), b = nz.getBoundingClientRect();
   const ox = b.left + b.width / 2 - c.left, oy = b.top + b.height / 2 - c.top, k = W < 700 ? .6 : 1;
   for (let i = 0; i < n; i++) {
-    const a = Math.PI + (Math.random() - .5) * .55 - .12, sp0 = (4 + Math.random() * 11) * k, mist = Math.random() < .88;
-    parts.push({ x: ox, y: oy, vx: Math.cos(a) * sp0, vy: Math.sin(a) * sp0, r: mist ? 6 + Math.random() * 10 : .8 + Math.random() * 1.6, g: mist ? 1.025 : 1, life: 0, max: 70 + Math.random() * 70, mist, d: i / n * 18 });
+    const jet = i < n * .45, a = Math.PI - .1 + (Math.random() - .5) * (jet ? .22 : .5);
+    const v = (jet ? 10 + Math.random() * 9 : 3 + Math.random() * 7) * k;
+    parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      r: jet ? 1.5 + Math.random() * 3 : 5 + Math.random() * 9, g: jet ? 1.035 : 1.018,
+      life: 0, max: jet ? 40 + Math.random() * 30 : 110 + Math.random() * 90,
+      mist: Math.random() < .93, d: (jet ? i / n * 10 : 4 + i / n * 22) | 0, ph: Math.random() * 6.3 });
   }
   if (!running) { running = true; requestAnimationFrame(loop); }
 }
+let tt = 0;
 function loop() {
-  cx.clearRect(0, 0, W, H);
+  tt += .03; cx.clearRect(0, 0, W, H);
   parts = parts.filter(p => p.life < p.max);
   for (const p of parts) {
     if (p.d > 0) { p.d--; continue; }
-    p.life++; p.x += p.vx; p.y += p.vy; p.vx *= .955; p.vy = p.vy * .955 - .012; p.r *= p.g;
-    const t = p.life / p.max, al = (t < .1 ? t / .1 : 1 - t) * (p.mist ? .9 : .7);
+    p.life++;
+    p.vx = p.vx * .95 + Math.sin(p.y * .018 + tt + p.ph) * .05;
+    p.vy = p.vy * .95 - .014 + Math.cos(p.x * .015 + tt) * .03;
+    p.x += p.vx; p.y += p.vy; p.r *= p.g;
+    const t = p.life / p.max, al = (t < .08 ? t / .08 : Math.pow(1 - t, 1.4)) * (p.mist ? .75 : .6);
     cx.globalAlpha = Math.max(0, al);
     if (p.mist) cx.drawImage(sp, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
-    else { cx.fillStyle = '#c98aa1'; cx.beginPath(); cx.arc(p.x, p.y, p.r, 0, 7); cx.fill(); }
+    else { cx.fillStyle = '#c98aa1'; cx.beginPath(); cx.arc(p.x, p.y, .9, 0, 7); cx.fill(); }
   }
   cx.globalAlpha = 1;
   if (parts.length) requestAnimationFrame(loop); else running = false;
 }
 const marks = [.03, .3, .58]; let fired = [false, false, false];
-function spray() { bottle.classList.add('press'); setTimeout(() => emit(W < 700 ? 140 : 240), 90); setTimeout(() => bottle.classList.remove('press'), 260); }
+function spray() { bottle.classList.add('press'); setTimeout(() => emit(W < 700 ? 220 : 380), 90); setTimeout(() => bottle.classList.remove('press'), 260); }
 function onScroll() {
   const r = hs.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
   marks.forEach((m, i) => { if (p >= m && !fired[i]) { fired[i] = true; spray(); } if (p < m - .02) fired[i] = false; });
