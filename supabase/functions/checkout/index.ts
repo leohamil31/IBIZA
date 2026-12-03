@@ -10,6 +10,8 @@
 //
 // Publicar:  supabase functions deploy checkout --no-verify-jwt
 
+import { cotar, loja } from "../_shared/frete.ts";
+
 // Preços vêm da tabela public.produtos (nunca do navegador).
 // SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY já existem nas Edge Functions.
 async function precos(ids: string[]) {
@@ -54,6 +56,25 @@ Deno.serve(async (req) => {
   }));
   if (!itens.length) return erro("Sua sacola está vazia.");
 
+  // frete e embalagem recalculados aqui (o navegador só diz qual opção foi escolhida)
+  const cepDest = (q.get("cep") ?? "").replace(/\D/g, "");
+  let custoFrete = 0, nomeFrete = "";
+  let l;
+  try { l = await loja(); } catch { return erro("Catálogo indisponível. Tente novamente.", 502); }
+  const subtotal = itens.reduce((t, i) => t + i.unit_price * i.quantity, 0);
+  const qtd = itens.reduce((t, i) => t + i.quantity, 0);
+  const servico = q.get("frete");
+  if (servico && cepDest.length === 8) {
+    try {
+      const op = (await cotar(cepDest, qtd, l))?.find((o) => o.id === servico);
+      if (op) { custoFrete = op.preco; nomeFrete = op.nome; }
+    } catch (e) { console.error(e); }
+  }
+  if (Number(l.frete_gratis_min) > 0 && subtotal >= Number(l.frete_gratis_min)) custoFrete = 0;
+  if (q.get("presente") === "1" && Number(l.embalagem_preco) > 0) {
+    itens.push({ id: "embalagem", title: "Embalagem presente Ibiza", quantity: 1, unit_price: Number(l.embalagem_preco), currency_id: "BRL" });
+  }
+
   const fone = (q.get("fone") ?? "").replace(/\D/g, "");
   const pedido = crypto.randomUUID();
 
@@ -77,7 +98,11 @@ Deno.serve(async (req) => {
     },
     back_urls: { success: `${site}#obrigado`, pending: `${site}#obrigado`, failure: `${site}#vitrine` },
     auto_return: "approved",
-    metadata: { complemento: q.get("comp") ?? "" },
+    ...(custoFrete > 0 ? { shipments: { cost: custoFrete, mode: "not_specified" } } : {}),
+    metadata: {
+      complemento: q.get("comp") ?? "", frete: nomeFrete, frete_servico: servico ?? "",
+      presente: q.get("presente") === "1", cartao: (q.get("cartao") ?? "").slice(0, 240),
+    },
   };
 
   const r = await fetch("https://api.mercadopago.com/checkout/preferences", {
