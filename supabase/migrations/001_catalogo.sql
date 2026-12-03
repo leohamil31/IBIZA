@@ -85,3 +85,13 @@ create policy "admin altera fotos" on storage.objects for update to authenticate
   using (bucket_id = 'produtos' and (select public.is_admin()));
 create policy "admin apaga fotos" on storage.objects for delete to authenticated
   using (bucket_id = 'produtos' and (select public.is_admin()));
+
+-- 002: is_admin movida para esquema interno (não exposto na API)
+create schema if not exists privado;
+grant usage on schema privado to anon, authenticated;
+create or replace function privado.is_admin()
+returns boolean language sql stable security definer set search_path = ''
+as $$ select exists (select 1 from public.admins a where a.email = (auth.jwt() ->> 'email')) $$;
+revoke all on function privado.is_admin() from public;
+grant execute on function privado.is_admin() to anon, authenticated;
+-- (as políticas acima foram recriadas apontando para privado.is_admin() e public.is_admin() foi removida)
