@@ -12,7 +12,7 @@
    IDEA: a página se comporta como a vitrine prateada dos posts da Ibiza: produtos em pedestais de luz, vidro e rosa.
    PICTURE: pilha de produtos reais que se revela em pixels e inclina com o mouse.
    COLOUR and TYPE: 60% Pérola #FAF7F4 · 30% Nude rosé #F2E4E8 · 10% Rosé intenso #B5577A (botões); texto grafite; Poppins.
-   LAYOUT: nav de vidro flutuante, hero em duas massas, categorias em círculos, vitrine com abas, sorteio, canais, rodapé. */
+   LAYOUT: nav de vidro flutuante, hero em duas massas, categorias em círculos, vitrine com abas e card do sorteio, canais, rodapé. */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#faf7f4;--bg2:#ffffff;--ink:#2a2427;--mute:#6e6468;--pink:#b5577a;--rose:#f2e4e8;--gold:#b5577a;--line:#eadfe2;--glass:rgba(255,255,255,.62)}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:90px}
@@ -45,18 +45,99 @@ a{color:inherit}
 </head>
 <body>
 
-<!-- 1. LOADER: texto preenchido como líquido -->
+<!-- 1. ABERTURA: o perfume borrifa ao entrar no site -->
 <style>
-#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:clip-path .9s cubic-bezier(.77,0,.18,1)}
+#loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 48%,#fff 0,var(--bg) 70%);transition:clip-path 1s cubic-bezier(.77,0,.18,1);cursor:pointer}
 #loader.out{clip-path:inset(0 0 100% 0)}
-.ld{display:grid;justify-items:center;gap:22px}.ld img{width:96px;height:96px;border-radius:50%;box-shadow:0 20px 40px -20px rgba(60,30,40,.4);animation:lfl 1.4s ease-in-out infinite alternate}
-@keyframes lfl{to{transform:translateY(-6px)}}
-.lbar{width:140px;height:1.5px;background:var(--line);overflow:hidden;border-radius:2px}.lbar i{display:block;height:100%;width:0;background:var(--gold);transition:width .2s}
-.lq{position:relative;font:600 clamp(56px,12vw,130px)/1 Poppins,system-ui,sans-serif;letter-spacing:.04em;color:transparent;-webkit-text-stroke:1px var(--line)}
-.lq::after{content:"IBIZA";position:absolute;inset:0;color:var(--ink);-webkit-text-stroke:0;clip-path:inset(var(--f,100%) 0 0 0);transition:clip-path .15s linear}
-.lq small{position:absolute;left:0;right:0;top:100%;margin-top:10px;text-align:center;font:500 12px Poppins,system-ui,sans-serif;letter-spacing:.5em;color:var(--mute);-webkit-text-stroke:0}
+#mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.ib{position:relative;z-index:1;display:grid;justify-items:center;gap:18px}
+.ib .bw{width:min(52vw,calc(64svh/1.77),300px);opacity:0;transform:translateY(24px) scale(.96);animation:bIn 1s cubic-bezier(.2,.8,.2,1) .15s forwards}
+@keyframes bIn{to{opacity:1;transform:none}}
+#bottle{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 90%;transition:transform .5s cubic-bezier(.3,1.3,.5,1);filter:drop-shadow(0 30px 40px rgba(120,60,80,.12))}
+#pump{transition:transform .14s ease-in}
+#bottle.press #pump{transform:translateY(10px)}#bottle.press{transform:rotate(-2deg)}
+.ibw{font-size:13px;font-weight:500;letter-spacing:.42em;color:var(--mute);padding-left:.42em;opacity:0;animation:bIn .9s ease 1.5s forwards;transform:translateY(8px)}
+.skip{position:absolute;right:20px;bottom:20px;z-index:3;font-size:12.5px;color:var(--mute)}
 </style>
-<div id="loader" aria-hidden="true"><div class="ld"><img src="img/logo.png" alt=""><span class="lbar"><i id="lbar"></i></span></div></div>
+<div id="loader" aria-hidden="true">
+  <canvas id="mist"></canvas>
+  <div class="ib"><div class="bw">
+      <svg id="bottle" viewBox="0 0 300 530" role="img" aria-label="Frasco de perfume Ibiza Beauty">
+        <defs>
+          <linearGradient id="gMetal" x1="0" x2="1"><stop offset="0" stop-color="#8f7350"/><stop offset=".12" stop-color="#c9ab7f"/><stop offset=".28" stop-color="#f6ead3"/><stop offset=".4" stop-color="#d6bb8f"/><stop offset=".62" stop-color="#a98a5f"/><stop offset=".8" stop-color="#e3cfa9"/><stop offset="1" stop-color="#7c6243"/></linearGradient>
+          <linearGradient id="gMetalTop" x1="0" x2="1"><stop offset="0" stop-color="#b39468"/><stop offset=".45" stop-color="#fbf3e2"/><stop offset="1" stop-color="#a88a60"/></linearGradient>
+          <linearGradient id="gEdge" x1="0" x2="1"><stop offset="0" stop-color="#b98fa0" stop-opacity=".55"/><stop offset=".05" stop-color="#fff" stop-opacity=".35"/><stop offset=".12" stop-color="#fff" stop-opacity=".06"/><stop offset=".88" stop-color="#fff" stop-opacity=".06"/><stop offset=".95" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#a77d8e" stop-opacity=".6"/></linearGradient>
+          <linearGradient id="gLiqH" x1="0" x2="1"><stop offset="0" stop-color="#cf8aa1"/><stop offset=".18" stop-color="#ecbccb"/><stop offset=".45" stop-color="#f7dbe3"/><stop offset=".7" stop-color="#efc6d2"/><stop offset="1" stop-color="#c47b93"/></linearGradient>
+          <linearGradient id="gLiqV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#8e4a62" stop-opacity=".28"/></linearGradient>
+          <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b3c3" stop-opacity=".75"/><stop offset=".5" stop-color="#f6e3e9" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
+          <radialGradient id="gCaus" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e59ab3" stop-opacity=".55"/><stop offset="1" stop-color="#e59ab3" stop-opacity="0"/></radialGradient>
+          <radialGradient id="gSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4a2a36" stop-opacity=".35"/><stop offset="1" stop-color="#4a2a36" stop-opacity="0"/></radialGradient>
+          <filter id="fB1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
+          <filter id="fB4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+          <filter id="fB10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+          <clipPath id="cBody"><rect x="38" y="138" width="224" height="356" rx="28"/></clipPath>
+          <clipPath id="cCav"><rect x="54" y="156" width="192" height="290" rx="16"/></clipPath>
+        </defs>
+        <!-- sombra e cáustica rosada no chão -->
+        <ellipse cx="150" cy="500" rx="130" ry="13" fill="url(#gSh)"/>
+        <ellipse cx="168" cy="506" rx="100" ry="16" fill="url(#gCaus)" filter="url(#fB4)"/>
+        <!-- válvula / atuador -->
+        <g id="pump">
+          <rect x="124" y="36" width="52" height="58" rx="7" fill="url(#gMetal)"/>
+          <ellipse cx="150" cy="37" rx="26" ry="5.5" fill="url(#gMetalTop)"/>
+          <ellipse cx="150" cy="36.5" rx="18" ry="2.6" fill="#fff" opacity=".45"/>
+          <path d="M124 50h52M124 84h52" stroke="#5e4a31" stroke-opacity=".22"/>
+          <rect x="133" y="40" width="5" height="52" rx="2.5" fill="#fff" opacity=".55" filter="url(#fB1)"/>
+          <ellipse id="nz" cx="124.6" cy="62" rx="2.4" ry="3.4" fill="#3d2e1d"/>
+          <ellipse cx="124" cy="60.5" rx=".9" ry="1.2" fill="#fff" opacity=".6"/>
+        </g>
+        <!-- gargalo metálico com frisos -->
+        <rect x="112" y="94" width="76" height="46" rx="5" fill="url(#gMetal)"/>
+        <g stroke="#4f3d27" stroke-opacity=".18">
+          <path d="M112 99h76M112 103h76M112 107h76M112 111h76M112 115h76M112 119h76M112 123h76M112 127h76M112 131h76M112 135h76"/>
+        </g>
+        <rect x="120" y="96" width="6" height="42" fill="#fff" opacity=".5" filter="url(#fB1)"/>
+        <ellipse cx="150" cy="140" rx="38" ry="3.5" fill="#6d5639" opacity=".35"/>
+        <!-- corpo de vidro -->
+        <rect x="38" y="138" width="224" height="356" rx="28" fill="#f8eef2" opacity=".55"/>
+        <g clip-path="url(#cBody)">
+          <!-- líquido -->
+          <g clip-path="url(#cCav)">
+            <rect x="54" y="214" width="192" height="240" fill="url(#gLiqH)"/>
+            <rect x="54" y="214" width="192" height="240" fill="url(#gLiqV)"/>
+            <ellipse cx="150" cy="214" rx="98" ry="5" fill="#fbe8ee"/>
+            <path d="M54 214q96 9 192 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
+            <rect x="54" y="160" width="192" height="54" fill="#fff" opacity=".18"/>
+          </g>
+          <!-- tubo interno -->
+          <path d="M150 140V436q0 6 7 6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.6"/>
+          <path d="M150 214V436q0 6 7 6" fill="none" stroke="#9c5a72" stroke-opacity=".25" stroke-width="1"/>
+          <!-- base de vidro grosso refratando o líquido -->
+          <rect x="38" y="446" width="224" height="48" fill="url(#gBase)"/>
+          <rect x="62" y="452" width="176" height="16" rx="6" fill="#d996ab" opacity=".45" filter="url(#fB4)"/>
+          <path d="M54 446h192" stroke="#fff" stroke-opacity=".8"/>
+          <!-- parede interna -->
+          <rect x="54" y="156" width="192" height="290" rx="16" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
+          <!-- espessura das laterais -->
+          <rect x="38" y="138" width="224" height="356" fill="url(#gEdge)"/>
+          <!-- reflexos -->
+          <rect x="44" y="150" width="9" height="330" rx="4.5" fill="#fff" opacity=".85" filter="url(#fB1)"/>
+          <rect x="62" y="168" width="4" height="260" rx="2" fill="#fff" opacity=".5"/>
+          <rect x="226" y="160" width="22" height="300" rx="11" fill="#fff" opacity=".28" filter="url(#fB4)"/>
+          <path d="M70 146q80-10 160 0" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" filter="url(#fB1)" fill="none"/>
+          <ellipse cx="190" cy="480" rx="50" ry="6" fill="#fff" opacity=".7" filter="url(#fB4)"/>
+          <!-- gravação -->
+          <text x="151" y="317" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="30" letter-spacing="11" fill="#7b4459" opacity=".22">IBIZA</text>
+          <text x="150" y="316" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="30" letter-spacing="11" fill="#fff" opacity=".95">IBIZA</text>
+          <text x="150" y="340" text-anchor="middle" font-family="Poppins,sans-serif" font-size="9.5" letter-spacing="5" fill="#fff" opacity=".9">EAU DE PARFUM</text>
+        </g>
+        <rect x="38" y="138" width="224" height="356" rx="28" fill="none" stroke="#c9a3b1" stroke-opacity=".7" stroke-width="1.2"/>
+        <rect x="40" y="140" width="220" height="352" rx="26" fill="none" stroke="#fff" stroke-opacity=".7"/>
+        <circle cx="58" cy="152" r="2.2" fill="#fff"/><circle cx="246" cy="478" r="1.6" fill="#fff" opacity=".9"/>
+      </svg>
+  </div><div class="ibw">IBIZA BEAUTY</div></div>
+  <span class="skip">Toque para entrar</span>
+</div>
 
 <!-- 2. NAV DE VIDRO LÍQUIDO + MEGA MENU -->
 <style>
@@ -94,7 +175,6 @@ a{color:inherit}
     <a href="#topo" data-tip="Início" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span class="lb">Início</span></a>
     <a href="#categorias" data-tip="Categorias" id="megaTrigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span class="lb">Categorias</span></a>
     <a href="#vitrine" data-tip="Vitrine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5Z"/><path d="M18.5 16v4M16.5 18h4"/></svg><span class="lb">Vitrine</span></a>
-    <a href="#sorteio" data-tip="Sorteio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3.5 9h17M12 9v11M12 9c-1-3-4.5-4.5-5.5-2.5S9 9 12 9Zm0 0c1-3 4.5-4.5 5.5-2.5S15 9 12 9Z"/></svg><span class="lb">Sorteio</span></a>
     <a href="#comprar" data-tip="Onde comprar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="lb">Onde comprar</span></a>
     <div class="mega" id="mega" role="menu">
       <ul id="megaList"></ul>
@@ -108,7 +188,7 @@ a{color:inherit}
 <style>
 .bb{display:none}
 @media(max-width:860px){
-.bb{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:repeat(5,1fr);height:66px;padding:0 6px;border-radius:24px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);border:1px solid #fff;box-shadow:0 14px 36px -14px rgba(60,20,40,.35)}
+.bb{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:50;display:grid;grid-template-columns:repeat(4,1fr);height:66px;padding:0 6px;border-radius:24px;background:rgba(255,255,255,.82);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);border:1px solid #fff;box-shadow:0 14px 36px -14px rgba(60,20,40,.35)}
 .bb a{position:relative;z-index:1;display:grid;place-items:center;align-content:center;gap:2px;text-decoration:none;color:var(--mute);font-size:11px;font-weight:500}
 .bb a svg{width:23px;height:23px;transition:transform .5s cubic-bezier(.3,1.5,.5,1),color .3s}
 .bb a span{transition:opacity .3s,transform .4s}
@@ -122,7 +202,6 @@ body{padding-bottom:96px}.wa{bottom:96px!important}}
   <a href="#topo" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a>
   <a href="#categorias"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="2"/></svg><span>Categorias</span></a>
   <a href="#vitrine"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c.6 4.2 2.3 5.9 6.5 6.5-4.2.6-5.9 2.3-6.5 6.5-.6-4.2-2.3-5.9-6.5-6.5 4.2-.6 5.9-2.3 6.5-6.5Z"/><path d="M18.5 16v4M16.5 18h4"/></svg><span>Vitrine</span></a>
-  <a href="#sorteio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3.5 9h17M12 9v11M12 9c-1-3-4.5-4.5-5.5-2.5S9 9 12 9Zm0 0c1-3 4.5-4.5 5.5-2.5S15 9 12 9Z"/></svg><span>Sorteio</span></a>
   <a href="#comprar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span>Lojas</span></a>
 </nav>
 
@@ -203,128 +282,43 @@ body.copen .scrim{opacity:1;visibility:visible}body.copen .cart{transform:none;v
 </aside>
 <div class="toast" id="toast" role="status"></div>
 
-<!-- 3. HERO: frasco que borrifa com a rolagem -->
+<!-- 3. HERO -->
 <style>
 .ph{position:absolute;overflow:hidden;border-radius:26px;background:var(--bg2)}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}img[data-px].in{opacity:1;transform:none}
-.hs{position:relative;height:250vh;background:linear-gradient(180deg,#fff 0,var(--bg) 100%)}
-.hsS{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(20px,4vw,60px);padding:90px max(6vw,18px) 40px;max-width:1320px;margin:0 auto}
-.hsS::before{content:"";position:absolute;right:8%;top:50%;width:min(46vw,560px);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle,var(--rose) 0,rgba(245,230,234,0) 68%);pointer-events:none}
-#mist{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.htx{position:relative;z-index:3}
+.hero{min-height:100svh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(28px,5vw,80px);padding:clamp(96px,14vh,130px) max(6vw,18px) clamp(40px,6vh,70px);max-width:1320px;margin:0 auto}
 .eyeb{font-size:14px;color:var(--mute);margin:0 0 18px;display:flex;align-items:center;gap:10px}
-.eyeb::before{content:"";width:28px;height:1px;background:var(--gold)}
+.eyeb::before{content:"";width:28px;height:1px;background:var(--pink)}
 .htx h1{font-size:clamp(38px,min(5.6vw,9.5vh),80px);font-weight:600;letter-spacing:-.045em;line-height:1.02}
 .htx h1 em{font-style:normal;color:var(--pink);font-weight:500}
-.htx p{max-width:28em;font-size:17.5px;color:var(--mute);margin:clamp(12px,2.4vh,22px) 0 clamp(18px,3.2vh,30px)}
+.htx p{max-width:28em;font-size:17.5px;color:var(--mute);margin:clamp(14px,2.6vh,24px) 0 clamp(20px,3.4vh,32px)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(16px,3.6vh,34px)}
-.notes span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.7);font-size:13.5px;opacity:0;transform:translateY(10px);transition:.7s cubic-bezier(.2,.8,.2,1)}
-.notes span.on{opacity:1;transform:none}
-.bw{position:relative;z-index:1;justify-self:center;width:min(100%,400px,calc((100svh - 140px)/1.77))}
-#bottle{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 90%;transition:transform .6s cubic-bezier(.3,1.3,.5,1)}
-#pump{transition:transform .14s ease-in}
-#bottle.press #pump{transform:translateY(10px)}
-#bottle{filter:drop-shadow(0 30px 40px rgba(120,60,80,.12))}
-#bottle.press{transform:rotate(-2deg)}
-.hint{position:absolute;left:50%;bottom:22px;z-index:3;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font-size:12.5px;color:var(--mute);transition:opacity .4s}
-.hint i{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:hint 1.8s ease-in-out infinite}
-@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:860px){.hs{height:220vh}.hsS{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;padding-top:84px;gap:0}.bw{order:-1;width:min(52vw,240px);margin:0 0 0 auto}.hsS::before{right:-10%;top:28%;width:90vw}.htx h1{font-size:clamp(36px,10vw,52px)}.htx p{font-size:16px;margin:14px 0 20px}.notes{display:none}.hint{display:none}}
+.hv{position:relative;justify-self:center;width:min(100%,420px,calc((100svh - 200px)*.8))}
+.arch{position:relative;aspect-ratio:4/5;border-radius:999px 999px 30px 30px;overflow:hidden;background:var(--rose)}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hv::before{content:"";position:absolute;inset:0;border:1px solid var(--pink);opacity:.35;border-radius:999px 999px 30px 30px;transform:translate(18px,18px)}
+.hcard{position:absolute;left:-28px;bottom:36px;display:flex;align-items:center;gap:14px;padding:12px 12px 12px 16px;border-radius:20px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 24px 40px -24px rgba(60,30,40,.45);animation:hfl 4s ease-in-out infinite alternate}
+@keyframes hfl{to{transform:translateY(-8px)}}
+.hcard small{display:block;font-size:12px;color:var(--mute)}.hcard b{display:block;font-size:15px;font-weight:600;white-space:nowrap}
+.hcard .btn{min-height:42px;padding:0 16px;font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:96px}.hv{width:min(78vw,340px);margin-top:10px}.hcard{left:-14px;bottom:22px}}
 </style>
-<section class="hs" id="topo">
-  <div class="hsS">
-    <canvas id="mist" aria-hidden="true"></canvas>
-    <div class="htx">
-      <p class="eyeb">Ibiza Beauty · Cosméticos</p>
-      <h1>A fragrância que <em>fica</em> em você.</h1>
-      <p>Perfumaria importada, body splashes, skincare e cuidados para os cabelos, escolhidos um a um e entregues com carinho.</p>
-      <div class="ctas">
-        <a class="btn" href="#vitrine">Ver a vitrine<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn ghost" href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener">Grupo VIP</a>
-      </div>
-      <div class="notes" id="notes"><span>Baunilha</span><span>Flor de cacto</span><span>Âmbar</span><span>Almíscar</span></div>
+<header class="hero" id="topo">
+  <div class="htx" data-rv>
+    <p class="eyeb">Ibiza Beauty · Cosméticos</p>
+    <h1>A fragrância que <em>fica</em> em você.</h1>
+    <p>Perfumaria importada, body splashes, skincare e cuidados para os cabelos, escolhidos um a um e entregues com carinho.</p>
+    <div class="ctas">
+      <a class="btn" href="#vitrine">Ver a vitrine<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn ghost" href="https://chat.whatsapp.com/JCNNxhFECFg7IjxvpFZZjl" target="_blank" rel="noopener">Grupo VIP</a>
     </div>
-    <div class="bw">
-      <svg id="bottle" viewBox="0 0 300 530" role="img" aria-label="Frasco de perfume Ibiza Beauty">
-        <defs>
-          <linearGradient id="gMetal" x1="0" x2="1"><stop offset="0" stop-color="#8f7350"/><stop offset=".12" stop-color="#c9ab7f"/><stop offset=".28" stop-color="#f6ead3"/><stop offset=".4" stop-color="#d6bb8f"/><stop offset=".62" stop-color="#a98a5f"/><stop offset=".8" stop-color="#e3cfa9"/><stop offset="1" stop-color="#7c6243"/></linearGradient>
-          <linearGradient id="gMetalTop" x1="0" x2="1"><stop offset="0" stop-color="#b39468"/><stop offset=".45" stop-color="#fbf3e2"/><stop offset="1" stop-color="#a88a60"/></linearGradient>
-          <linearGradient id="gEdge" x1="0" x2="1"><stop offset="0" stop-color="#b98fa0" stop-opacity=".55"/><stop offset=".05" stop-color="#fff" stop-opacity=".35"/><stop offset=".12" stop-color="#fff" stop-opacity=".06"/><stop offset=".88" stop-color="#fff" stop-opacity=".06"/><stop offset=".95" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#a77d8e" stop-opacity=".6"/></linearGradient>
-          <linearGradient id="gLiqH" x1="0" x2="1"><stop offset="0" stop-color="#cf8aa1"/><stop offset=".18" stop-color="#ecbccb"/><stop offset=".45" stop-color="#f7dbe3"/><stop offset=".7" stop-color="#efc6d2"/><stop offset="1" stop-color="#c47b93"/></linearGradient>
-          <linearGradient id="gLiqV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#8e4a62" stop-opacity=".28"/></linearGradient>
-          <linearGradient id="gBase" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7b3c3" stop-opacity=".75"/><stop offset=".5" stop-color="#f6e3e9" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
-          <radialGradient id="gCaus" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e59ab3" stop-opacity=".55"/><stop offset="1" stop-color="#e59ab3" stop-opacity="0"/></radialGradient>
-          <radialGradient id="gSh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4a2a36" stop-opacity=".35"/><stop offset="1" stop-color="#4a2a36" stop-opacity="0"/></radialGradient>
-          <filter id="fB1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.2"/></filter>
-          <filter id="fB4" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
-          <filter id="fB10" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
-          <clipPath id="cBody"><rect x="38" y="138" width="224" height="356" rx="28"/></clipPath>
-          <clipPath id="cCav"><rect x="54" y="156" width="192" height="290" rx="16"/></clipPath>
-        </defs>
-        <!-- sombra e cáustica rosada no chão -->
-        <ellipse cx="150" cy="500" rx="130" ry="13" fill="url(#gSh)"/>
-        <ellipse cx="168" cy="506" rx="100" ry="16" fill="url(#gCaus)" filter="url(#fB4)"/>
-        <!-- válvula / atuador -->
-        <g id="pump">
-          <rect x="124" y="36" width="52" height="58" rx="7" fill="url(#gMetal)"/>
-          <ellipse cx="150" cy="37" rx="26" ry="5.5" fill="url(#gMetalTop)"/>
-          <ellipse cx="150" cy="36.5" rx="18" ry="2.6" fill="#fff" opacity=".45"/>
-          <path d="M124 50h52M124 84h52" stroke="#5e4a31" stroke-opacity=".22"/>
-          <rect x="133" y="40" width="5" height="52" rx="2.5" fill="#fff" opacity=".55" filter="url(#fB1)"/>
-          <ellipse id="nz" cx="124.6" cy="62" rx="2.4" ry="3.4" fill="#3d2e1d"/>
-          <ellipse cx="124" cy="60.5" rx=".9" ry="1.2" fill="#fff" opacity=".6"/>
-        </g>
-        <!-- gargalo metálico com frisos -->
-        <rect x="112" y="94" width="76" height="46" rx="5" fill="url(#gMetal)"/>
-        <g stroke="#4f3d27" stroke-opacity=".18">
-          <path d="M112 99h76M112 103h76M112 107h76M112 111h76M112 115h76M112 119h76M112 123h76M112 127h76M112 131h76M112 135h76"/>
-        </g>
-        <rect x="120" y="96" width="6" height="42" fill="#fff" opacity=".5" filter="url(#fB1)"/>
-        <ellipse cx="150" cy="140" rx="38" ry="3.5" fill="#6d5639" opacity=".35"/>
-        <!-- corpo de vidro -->
-        <rect x="38" y="138" width="224" height="356" rx="28" fill="#f8eef2" opacity=".55"/>
-        <g clip-path="url(#cBody)">
-          <!-- líquido -->
-          <g clip-path="url(#cCav)">
-            <rect x="54" y="214" width="192" height="240" fill="url(#gLiqH)"/>
-            <rect x="54" y="214" width="192" height="240" fill="url(#gLiqV)"/>
-            <ellipse cx="150" cy="214" rx="98" ry="5" fill="#fbe8ee"/>
-            <path d="M54 214q96 9 192 0" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
-            <rect x="54" y="160" width="192" height="54" fill="#fff" opacity=".18"/>
-          </g>
-          <!-- tubo interno -->
-          <path d="M150 140V436q0 6 7 6" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.6"/>
-          <path d="M150 214V436q0 6 7 6" fill="none" stroke="#9c5a72" stroke-opacity=".25" stroke-width="1"/>
-          <!-- base de vidro grosso refratando o líquido -->
-          <rect x="38" y="446" width="224" height="48" fill="url(#gBase)"/>
-          <rect x="62" y="452" width="176" height="16" rx="6" fill="#d996ab" opacity=".45" filter="url(#fB4)"/>
-          <path d="M54 446h192" stroke="#fff" stroke-opacity=".8"/>
-          <!-- parede interna -->
-          <rect x="54" y="156" width="192" height="290" rx="16" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.5"/>
-          <!-- espessura das laterais -->
-          <rect x="38" y="138" width="224" height="356" fill="url(#gEdge)"/>
-          <!-- reflexos -->
-          <rect x="44" y="150" width="9" height="330" rx="4.5" fill="#fff" opacity=".85" filter="url(#fB1)"/>
-          <rect x="62" y="168" width="4" height="260" rx="2" fill="#fff" opacity=".5"/>
-          <rect x="226" y="160" width="22" height="300" rx="11" fill="#fff" opacity=".28" filter="url(#fB4)"/>
-          <path d="M70 146q80-10 160 0" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7" filter="url(#fB1)" fill="none"/>
-          <ellipse cx="190" cy="480" rx="50" ry="6" fill="#fff" opacity=".7" filter="url(#fB4)"/>
-          <!-- gravação -->
-          <text x="151" y="317" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="30" letter-spacing="11" fill="#7b4459" opacity=".22">IBIZA</text>
-          <text x="150" y="316" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="500" font-size="30" letter-spacing="11" fill="#fff" opacity=".95">IBIZA</text>
-          <text x="150" y="340" text-anchor="middle" font-family="Poppins,sans-serif" font-size="9.5" letter-spacing="5" fill="#fff" opacity=".9">EAU DE PARFUM</text>
-        </g>
-        <rect x="38" y="138" width="224" height="356" rx="28" fill="none" stroke="#c9a3b1" stroke-opacity=".7" stroke-width="1.2"/>
-        <rect x="40" y="140" width="220" height="352" rx="26" fill="none" stroke="#fff" stroke-opacity=".7"/>
-        <circle cx="58" cy="152" r="2.2" fill="#fff"/><circle cx="246" cy="478" r="1.6" fill="#fff" opacity=".9"/>
-      </svg>
-    </div>
-    <div class="hint" id="hint"><span>Role para borrifar</span><i></i></div>
   </div>
-</section>
-
+  <div class="hv" data-rv style="--i:2">
+    <div class="arch"><img src="img/vs-bare-vanilla.jpg" alt="Body splash Victoria's Secret Bare Vanilla"></div>
+    <div class="hcard"><div><small>Mais amado</small><b>Bare Vanilla</b><small>R$ 189,90</small></div><button class="btn" data-add="vs-bare-vanilla">Adicionar</button></div>
+  </div>
+</header>
 
 <!-- 4. FAIXA DE MARCAS -->
 <style>
@@ -375,6 +369,16 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
 .card .row{display:flex;gap:8px}
 .card .row button,.card .row a{flex:1;justify-content:center;min-height:44px;padding:0 12px;font-size:14px}
 .card.hide{display:none}
+.promo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(14px,2.4vw,28px);align-items:center;margin:0 0 26px;padding:14px clamp(14px,2vw,22px) 14px 14px;border-radius:24px;background:#fff;border:1px solid var(--line)}
+.promo img{width:clamp(72px,8vw,96px);aspect-ratio:1;object-fit:cover;object-position:50% 40%;border-radius:16px}
+.ptag{display:inline-block;font-size:12.5px;font-weight:500;color:var(--mute);margin-bottom:2px}
+.promo h3{font-size:clamp(18px,1.8vw,22px);font-weight:600;letter-spacing:-.02em}
+.promo p{margin:4px 0 0;font-size:14.5px;color:var(--mute);max-width:46em}
+.cd{display:flex;gap:6px}
+.cd div{min-width:54px;padding:8px 6px;border-radius:14px;text-align:center;background:var(--rose)}
+.cd b{display:block;font-size:20px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd span{font-size:11px;color:var(--mute)}
+@media(max-width:760px){.promo{grid-template-columns:auto minmax(0,1fr)}.promo .cd{grid-column:1/-1}.cd div{flex:1}.promo p{font-size:14px}}
 .card{transform-style:preserve-3d;will-change:transform}
 .card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.45),transparent 45%);opacity:0;transition:opacity .4s}
 .card:hover::after{opacity:1}
@@ -387,6 +391,15 @@ img[data-px]{opacity:0;transform:translateY(14px);transition:opacity .9s ease,tr
       <div data-rv><p class="kicker">Mais procurados</p><h2>A vitrine da <span class="script">Ibiza</span></h2></div>
       <div class="ftabs" id="ftabs"><span class="pill" id="fpill"></span></div>
     </div>
+    <aside class="promo" id="promo" aria-label="Sorteio de Natal" data-rv>
+      <img src="img/sorteio-natal.jpg" alt="Cesta do sorteio de Natal" loading="lazy">
+      <div class="ptx">
+        <span class="ptag">Sorteio de Natal · 15/11 a 15/12</span>
+        <h3>Comprou, concorreu</h3>
+        <p>Toda compra feita até 15/12 concorre automaticamente a uma cesta recheada de cosméticos. Não precisa fazer mais nada.</p>
+      </div>
+      <div class="cd" id="cd" aria-live="off"></div>
+    </aside>
     <div class="grid" id="grid"></div>
     <p class="note" style="margin-top:22px">Preços de exemplo: troque pelos valores reais da loja.</p>
   </div>
@@ -410,32 +423,6 @@ dialog[open]{animation:pop .45s cubic-bezier(.2,1.2,.3,1)}
 @media(max-width:700px){.qv{grid-template-columns:1fr}.qv img{max-height:46vh;min-height:0}}
 </style>
 <dialog id="qv" aria-label="Detalhes do produto"></dialog>
-
-<!-- 7. SORTEIO DE NATAL -->
-<style>
-#sorteio{background:var(--bg);color:var(--ink)}
-#sorteio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-#sorteio .wrap{perspective:1400px}
-#sorteio .ph{position:relative;aspect-ratio:3/4;max-width:440px;width:100%;justify-self:center;transform:rotateX(var(--rx,14deg)) rotateY(var(--ry,-12deg));box-shadow:calc(var(--ry-n,12)*-1.5px) 40px 60px -30px rgba(90,40,60,.45);transition:transform .2s linear}
-#sorteio p{color:var(--mute);max-width:32em}
-.cd{display:flex;gap:12px;margin:26px 0}
-.cd div{min-width:78px;padding:14px 10px;border-radius:18px;text-align:center;background:var(--rose)}
-.cd b{display:block;font:600 clamp(28px,3.4vw,38px)/1 Poppins,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.cd span{font-size:13px;color:var(--mute)}
-#sorteio .btn{background:var(--pink);border-color:var(--pink);color:#fff}
-@media(max-width:760px){#sorteio .wrap{grid-template-columns:1fr}}
-</style>
-<section class="band" id="sorteio">
-  <div class="wrap">
-    <div class="ph"><img data-px src="img/sorteio-natal.jpg" alt="Cesta do sorteio de Natal Ibiza Beauty"></div>
-    <div>
-      <div data-rv><p class="kicker">15/11 a 15/12</p><h2>Sorteio de <span class="script">Natal</span></h2></div>
-      <p>De 15/11 a 15/12, toda compra concorre a uma cesta recheada de cosméticos. Comprou, já está participando.</p>
-      <div class="cd" id="cd" aria-live="polite"></div>
-      <a class="btn" href="#vitrine">Escolher meus produtos<svg class="arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
 
 <!-- 8. ONDE COMPRAR -->
 <style>
@@ -542,9 +529,51 @@ const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// ===== Loader =====
-const loader=$('#loader'),lbar=$('#lbar');let p=0;
-const tick=setInterval(()=>{p=Math.min(100,p+Math.random()*14+4);lbar.style.width=p+'%';if(p>=100){clearInterval(tick);setTimeout(()=>{loader.classList.add('out');setTimeout(()=>loader.remove(),1000);revealAll()},250)}},reduce?1:60);
+// ===== Abertura: frasco borrifa e a cortina sobe =====
+const loader=$('#loader'),cv=$('#mist'),cx=cv.getContext('2d'),bottle=$('#bottle'),nz=$('#nz');
+let W=0,H=0,DPR=1,parts=[],running=false,left=false;
+const sizeCv=()=>{DPR=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)};sizeCv();addEventListener('resize',sizeCv);
+// sprite de névoa suave
+const sp = document.createElement('canvas'); sp.width = sp.height = 64;
+{ const g = sp.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  rg.addColorStop(0, 'rgba(210,146,170,.42)'); rg.addColorStop(.4, 'rgba(230,186,202,.2)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = rg; g.fillRect(0, 0, 64, 64); }
+function emit(n) {
+  const c = cv.getBoundingClientRect(), b = nz.getBoundingClientRect();
+  const ox = b.left + b.width / 2 - c.left, oy = b.top + b.height / 2 - c.top, k = W < 700 ? .6 : 1;
+  for (let i = 0; i < n; i++) {
+    const jet = i < n * .45, a = Math.PI - .1 + (Math.random() - .5) * (jet ? .22 : .5);
+    const v = (jet ? 10 + Math.random() * 9 : 3 + Math.random() * 7) * k;
+    parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
+      r: jet ? 1.5 + Math.random() * 3 : 5 + Math.random() * 9, g: jet ? 1.035 : 1.018,
+      life: 0, max: jet ? 40 + Math.random() * 30 : 110 + Math.random() * 90,
+      mist: Math.random() < .93, d: (jet ? i / n * 10 : 4 + i / n * 22) | 0, ph: Math.random() * 6.3 });
+  }
+  if (!running) { running = true; requestAnimationFrame(loop); }
+}
+let tt = 0;
+function loop() {
+  tt += .03; cx.clearRect(0, 0, W, H);
+  parts = parts.filter(p => p.life < p.max);
+  for (const p of parts) {
+    if (p.d > 0) { p.d--; continue; }
+    p.life++;
+    p.vx = p.vx * .95 + Math.sin(p.y * .018 + tt + p.ph) * .05;
+    p.vy = p.vy * .95 - .014 + Math.cos(p.x * .015 + tt) * .03;
+    p.x += p.vx; p.y += p.vy; p.r *= p.g;
+    const t = p.life / p.max, al = (t < .08 ? t / .08 : Math.pow(1 - t, 1.4)) * (p.mist ? .75 : .6);
+    cx.globalAlpha = Math.max(0, al);
+    if (p.mist) cx.drawImage(sp, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
+    else { cx.fillStyle = '#c98aa1'; cx.beginPath(); cx.arc(p.x, p.y, .9, 0, 7); cx.fill(); }
+  }
+  cx.globalAlpha = 1;
+  if (parts.length) requestAnimationFrame(loop); else running = false;
+}
+function spray(n){bottle.classList.add('press');setTimeout(()=>emit(n),90);setTimeout(()=>bottle.classList.remove('press'),260)}
+function leave(){if(left)return;left=true;loader.classList.add('out');document.querySelectorAll('.hero [data-rv]').forEach(e=>e.classList.add('in'));revealAll();setTimeout(()=>loader.remove(),1100)}
+loader.addEventListener('click',leave);
+if(reduce)setTimeout(leave,500);
+else{const k=W<700?.7:1;setTimeout(()=>spray(380*k),1000);setTimeout(()=>spray(200*k),1650);setTimeout(leave,3100)}
 
 // ===== Marquee =====
 $('#mq').innerHTML=[...BRANDS,...BRANDS].map(b=>`<span>${esc(b)}</span>`).join('');
@@ -561,7 +590,7 @@ const moveBub=()=>{const a=bbs.find(x=>x.classList.contains('on'));if(a)bub.styl
 const setSec=id=>{[...tabs,...bbs].forEach(t=>t.classList.toggle('on',t.getAttribute('href')==='#'+id));moveBub()};
 moveBub();
 const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setSec(e.target.id)}),{rootMargin:'-45% 0px -50% 0px'});
-['topo','categorias','vitrine','sorteio','comprar'].forEach(id=>so.observe(document.getElementById(id)));
+['topo','categorias','vitrine','comprar'].forEach(id=>so.observe(document.getElementById(id)));
 addEventListener('resize',()=>{moveBub();slide($('#fpill'),$('#ftabs button.on'))});
 
 
@@ -688,61 +717,6 @@ $('#cnext').onclick = () => {
 renderCart();
 
 
-// ===== Hero: borrifada do perfume ligada à rolagem =====
-const hs = $('#topo'), cv = $('#mist'), cx = cv.getContext('2d'), bottle = $('#bottle'), nz = $('#nz');
-const notes = [...document.querySelectorAll('#notes span')], hint = $('#hint');
-let W = 0, H = 0, DPR = 1, parts = [], running = false;
-const sizeCv = () => { DPR = Math.min(2, devicePixelRatio || 1); const r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; cx.setTransform(DPR, 0, 0, DPR, 0, 0); };
-const ro = new ResizeObserver(sizeCv); ro.observe(cv);
-// sprite de névoa suave
-const sp = document.createElement('canvas'); sp.width = sp.height = 64;
-{ const g = sp.getContext('2d'), rg = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-  rg.addColorStop(0, 'rgba(210,146,170,.42)'); rg.addColorStop(.4, 'rgba(230,186,202,.2)'); rg.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = rg; g.fillRect(0, 0, 64, 64); }
-function emit(n) {
-  const c = cv.getBoundingClientRect(), b = nz.getBoundingClientRect();
-  const ox = b.left + b.width / 2 - c.left, oy = b.top + b.height / 2 - c.top, k = W < 700 ? .6 : 1;
-  for (let i = 0; i < n; i++) {
-    const jet = i < n * .45, a = Math.PI - .1 + (Math.random() - .5) * (jet ? .22 : .5);
-    const v = (jet ? 10 + Math.random() * 9 : 3 + Math.random() * 7) * k;
-    parts.push({ x: ox, y: oy, vx: Math.cos(a) * v, vy: Math.sin(a) * v,
-      r: jet ? 1.5 + Math.random() * 3 : 5 + Math.random() * 9, g: jet ? 1.035 : 1.018,
-      life: 0, max: jet ? 40 + Math.random() * 30 : 110 + Math.random() * 90,
-      mist: Math.random() < .93, d: (jet ? i / n * 10 : 4 + i / n * 22) | 0, ph: Math.random() * 6.3 });
-  }
-  if (!running) { running = true; requestAnimationFrame(loop); }
-}
-let tt = 0;
-function loop() {
-  tt += .03; cx.clearRect(0, 0, W, H);
-  parts = parts.filter(p => p.life < p.max);
-  for (const p of parts) {
-    if (p.d > 0) { p.d--; continue; }
-    p.life++;
-    p.vx = p.vx * .95 + Math.sin(p.y * .018 + tt + p.ph) * .05;
-    p.vy = p.vy * .95 - .014 + Math.cos(p.x * .015 + tt) * .03;
-    p.x += p.vx; p.y += p.vy; p.r *= p.g;
-    const t = p.life / p.max, al = (t < .08 ? t / .08 : Math.pow(1 - t, 1.4)) * (p.mist ? .75 : .6);
-    cx.globalAlpha = Math.max(0, al);
-    if (p.mist) cx.drawImage(sp, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
-    else { cx.fillStyle = '#c98aa1'; cx.beginPath(); cx.arc(p.x, p.y, .9, 0, 7); cx.fill(); }
-  }
-  cx.globalAlpha = 1;
-  if (parts.length) requestAnimationFrame(loop); else running = false;
-}
-const marks = [.03, .3, .58]; let fired = [false, false, false];
-function spray() { bottle.classList.add('press'); setTimeout(() => emit(W < 700 ? 220 : 380), 90); setTimeout(() => bottle.classList.remove('press'), 260); }
-function onScroll() {
-  const r = hs.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-  marks.forEach((m, i) => { if (p >= m && !fired[i]) { fired[i] = true; spray(); } if (p < m - .02) fired[i] = false; });
-  notes.forEach((n, i) => n.classList.toggle('on', p > .05 + i * .1));
-  hint.style.opacity = p > .02 ? 0 : 1;
-  bottle.style.translate = `0 ${p * -24}px`;
-}
-if (reduce) notes.forEach(n => n.classList.add('on'));
-else { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
-
-
 // ===== Entrada suave =====
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('[data-rv]').forEach(el=>reduce?el.classList.add('in'):rio.observe(el));
@@ -753,19 +727,13 @@ if(!reduce&&matchMedia('(hover:hover)').matches){
       c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');
       c.style.transition='box-shadow .4s';c.style.transform=`perspective(1000px) rotateY(${(x-.5)*7}deg) rotateX(${(.5-y)*7}deg) translateY(-6px)`});
     c.addEventListener('mouseleave',()=>{c.style.transition='transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .4s';c.style.transform=''})});
-  // frasco acompanha o mouse em 3D
-  const bw=$('.bw');bw.style.perspective='900px';bottle.parentElement.style.transformStyle='preserve-3d';
-  $('.hsS').addEventListener('mousemove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;bw.style.transform=`rotateY(${x*14}deg) rotateX(${-y*8}deg)`});
-  bw.style.transition='transform .8s cubic-bezier(.2,.8,.2,1)';
+
 }
-// sorteio: cesta "deita" em 3D e endireita ao rolar
-const sph=$('#sorteio .ph');
-const sOn=()=>{const r=sph.getBoundingClientRect(),k=Math.min(1,Math.max(0,1-(r.top+r.height/2-innerHeight/2)/(innerHeight*.7)));sph.style.setProperty('--rx',(1-k)*14+'deg');sph.style.setProperty('--ry',(1-k)*-12+'deg')};
-if(!reduce){addEventListener('scroll',sOn,{passive:true});sOn()}else{sph.style.setProperty('--rx','0deg');sph.style.setProperty('--ry','0deg')}
+
 // ===== Contagem regressiva =====
 const end=new Date('2026-12-15T23:59:59-03:00'),cd=$('#cd');
 const upd=()=>{let s=Math.max(0,(end-Date.now())/1000|0);const v=[[s/86400|0,'dias'],[s%86400/3600|0,'horas'],[s%3600/60|0,'min'],[s%60,'seg']];
-  cd.innerHTML=s?v.map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join(''):'<div><b>Encerrado</b><span>aguarde o resultado</span></div>'};
+  if(!s){$('#promo').hidden=true;return}cd.innerHTML=v.map(([n,l])=>`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`).join('')};
 upd();setInterval(upd,1000);
 }
 </script>
