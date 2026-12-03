@@ -1,5 +1,7 @@
 # Ibiza Beauty Cosméticos
 
+🌐 **Site:** https://leohamil31.github.io/IBIZA/
+
 Site da loja Ibiza Beauty: vitrine, sacola e checkout (Mercado Pago).
 
 - `index.html` – o site (página única)
